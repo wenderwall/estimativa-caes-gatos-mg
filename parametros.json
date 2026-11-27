@@ -1,0 +1,162 @@
+{
+  "_leia": "Parâmetros da ferramenta. Para a atualização anual, siga docs/ATUALIZACAO.md. Caminhos relativos partem da pasta deste arquivo.",
+  "ferramenta": {
+    "nome": "Estimativa populacional de cães e gatos com tutor – Minas Gerais",
+    "versao": "2.2.1",
+    "licenca_codigo": "MIT",
+    "licenca_dados": "CC BY 4.0",
+    "licenca_situacao": "adotadas pelos titulares, UFMG e MPMG"
+  },
+  "base": {
+    "versao": "v8",
+    "data": "2026-11-26",
+    "rotulo": "Base de consulta v8 – 26 nov. 2026",
+    "rotulo_texto": "base de consulta v8, de 26 de novembro de 2026",
+    "arquivo": "base_consulta_v8.csv",
+    "rotulo_populacao": "População residente (referência 2022)",
+    "ano_populacao_texto": "referência 2022"
+  },
+  "fontes": {
+    "pasta": "fontes_primarias",
+    "federal_arquivo": "*Anexo_0055461950.xlsx",
+    "federal_aba": "Cobertura_Vacinal_MG_2018_2025",
+    "estadual_padrao": "*resvacob_{ano}*.xls",
+    "base_original": "*dados_municipios_app.csv"
+  },
+  "anos": {
+    "primeiro": 2018,
+    "ultimo": 2025,
+    "atipicos": [
+      2019,
+      2020
+    ],
+    "referencia": [
+      2018,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "populacao_estimada_ate": 2023,
+    "populacao_atual": 2025
+  },
+  "correcoes_pontuais": [],
+  "motor": {
+    "sorteios": 10000,
+    "semente": 42,
+    "cobertura_caes": {
+      "valor": 0.855,
+      "ic95": [
+        0.842,
+        0.867
+      ]
+    },
+    "cobertura_gatos": {
+      "valor": 0.673,
+      "ic95": [
+        0.647,
+        0.698
+      ]
+    },
+    "truncamento_cobertura": [
+      0.4,
+      1.0
+    ],
+    "taxa_esterilizacao": 0.15,
+    "capacidade_diaria": 24,
+    "dias_uteis": 264
+  },
+  "levantamentos": [
+    {
+      "municipio": "LAGOA SANTA",
+      "cod7": "3137601",
+      "rotulo": "2017/2018",
+      "ano_numerador": 2018,
+      "caes": 7987,
+      "gatos": 1780,
+      "citacao": "Lagoa Santa, [2018?]"
+    },
+    {
+      "municipio": "LAGOA SANTA",
+      "cod7": "3137601",
+      "rotulo": "2022",
+      "ano_numerador": 2022,
+      "caes": 9224,
+      "gatos": 2003,
+      "citacao": "Lagoa Santa, 2026"
+    },
+    {
+      "municipio": "BELO HORIZONTE",
+      "cod7": "3106200",
+      "rotulo": "2018",
+      "ano_numerador": 2018,
+      "caes": 313373,
+      "gatos": 104952,
+      "citacao": "Begalli, 2020"
+    },
+    {
+      "municipio": "BELO HORIZONTE",
+      "cod7": "3106200",
+      "rotulo": "média de 2018 e de 2021 a 2025",
+      "ano_numerador": null,
+      "caes": 343770,
+      "gatos": 127665,
+      "citacao": "Belo Horizonte, {BH_CENSO}"
+    }
+  ],
+  "textos": {
+    "citacao_caes": "Brasil, 2026",
+    "citacao_gatos": "Minas Gerais, 2025",
+    "citacao_cobertura": "Rhode; Wagner, 2025",
+    "citacao_porte": "Brasil, 2017",
+    "ressalva_cobertura": "A estimativa usa a vacinação domiciliar da Pesquisa Nacional de Saúde como cobertura de campanha",
+    "ressalva_correcao": "Base corrigida: em 2022, registros da fonte federal deslocados foram substituídos pelos valores das planilhas estaduais.",
+    "correcao_minuta": "na qual os registros da fonte federal de 2022 deslocados foram substituídos pelos valores das planilhas estaduais",
+    "cobertura_origem": "Pesquisa Nacional de Saúde de 2019",
+    "cobertura_descricao": "proporção de domicílios com todos os cães vacinados na região Sudeste",
+    "fontes_premissas": {
+      "cobC": "PNS 2019, Sudeste (Rhode; Wagner, 2025)",
+      "cobG": "PNS 2019, Sudeste (Rhode; Wagner, 2025)",
+      "taxa": "Cenário gerencial de esforço",
+      "cap": "Guia de manejo ético do MPMG (Minas Gerais, 2019)",
+      "uteis": "12 meses de 22 dias úteis"
+    },
+    "rodape_fontes": [
+      "Cães vacinados: Ministério da Saúde, Fala.BR, NUP 25072.025854/2026-23.",
+      "Gatos vacinados e população: SES-MG, planilhas de campanha 2018–2025.",
+      "Cobertura de referência: Rhode e Wagner (2025).",
+      "Porte da unidade de vigilância: Brasil (2017)."
+    ],
+    "confrontos_citacoes": "Os confrontos mencionados referem-se aos levantamentos de Lagoa Santa de 2017/2018 e de 2022 (Lagoa Santa, [2018?], 2026) e aos censos animais de Belo Horizonte, o de 2018 e a média dos de 2018 e de 2021 a 2025 (Begalli, 2020; Belo Horizonte, {BH_CENSO}).",
+    "referencias_minuta": [
+      "BEGALLI, J. H. <strong>Manejo populacional de cães e gatos</strong>: análise do controle reprodutivo em Belo Horizonte – Minas Gerais. 2020. Tese (Doutorado em Ciência Animal) – Escola de Veterinária, Universidade Federal de Minas Gerais, Belo Horizonte, 2020.",
+      "BELO HORIZONTE. Secretaria Municipal de Saúde. <strong>Censo animal</strong>: Belo Horizonte, 2007 a 2025. Belo Horizonte: SMSA, {BH_CENSO}. Planilha eletrônica. Disponível em: https://prefeitura.pbh.gov.br/sites/default/files/estrutura-de-governo/saude/2026/11-3-26_smsa_censo-animal-2007-2025.xlsx. Acesso em: 23 nov. 2026.",
+      "BRASIL. Ministério da Saúde. <strong>Manual de normas técnicas para estruturas físicas de unidades de vigilância de zoonoses</strong>. Brasília, DF: Ministério da Saúde, 2017.",
+      "BRASIL. Ministério da Saúde. Secretaria de Vigilância em Saúde e Ambiente. Coordenação-Geral de Vigilância de Zoonoses e Doenças de Transmissão Hídrica e Alimentar. <strong>Formulário</strong>: resposta ao cidadão nº 0055203316. Pedido de acesso à informação, protocolo NUP 25072.025854/2026-23. Brasília, DF, 2026.",
+      "LAGOA SANTA. Prefeitura Municipal. <strong>Resposta ao pedido de acesso à informação nº 202601181000000083400025008</strong>: censo animal de 2022. Lagoa Santa: Portal da Transparência, 11 maio 2026.",
+      "LAGOA SANTA. Secretaria Municipal de Saúde. <strong>Censo animal</strong>: Lagoa Santa 2017/2018. Lagoa Santa: SMS, [2018?].",
+      "MINAS GERAIS. Ministério Público do Estado de Minas Gerais. <strong>Guia prático</strong>: políticas de manejo ético populacional de cães e gatos em Minas Gerais. 1. ed. Belo Horizonte: Procuradoria-Geral de Justiça, 2019.",
+      "MINAS GERAIS. Secretaria de Estado de Saúde. <strong>Resultado da campanha de vacinação antirrábica animal por município</strong>: 2018 a 2025. Belo Horizonte: SES-MG, 2025. Planilhas eletrônicas obtidas pelo Serviço de Informação ao Cidadão.",
+      "RHODE, L. E.; WAGNER, K. J. P. Vacinação antirrábica de cães e gatos domésticos: análise da cobertura vacinal e das características dos chefes de domicílios brasileiros que vacinam seus animais. <strong>Hygeia</strong>, Uberlândia, v. 21, e2101, 2025. DOI: 10.14393/Hygeia2172417."
+    ],
+    "citacao_capacidade": "Minas Gerais, 2019",
+    "alertas_registro": [
+      {
+        "cod7": "3148004",
+        "municipio": "PATOS DE MINAS",
+        "especie": "gatos",
+        "texto": "A planilha estadual de 2021 registra 10.200 gatos vacinados, número idêntico ao de animais da zona rural no censo municipal daquele ano, divulgado pela Prefeitura (Rocha, 2022) e cerca de duas vezes e meia o dos anos seguintes, coincidência que sugere erro de transcrição; sem esse registro, a estimativa felina cairia de cerca de 7,2 mil para 5,6 mil gatos. Confirme o registro com os órgãos gestores antes de uso decisório.",
+        "referencia": "ROCHA, F. Patos de Minas tem mais de 44 mil cães e gatos domiciliados, informa Censo da Prefeitura. <strong>Patos Hoje</strong>, Patos de Minas, 22 jun. 2022. Disponível em: https://patoshoje.com.br/noticias/patos-de-minas-tem-mais-de-44-mil-caes-e-gatos-domiciliados-informa-censo-da-prefeitura-74133.html. Acesso em: 23 nov. 2026."
+      },
+      {
+        "cod7": "3106200",
+        "municipio": "BELO HORIZONTE",
+        "especie": "cães e gatos",
+        "texto": "As séries de vacinados da Secretaria de Estado de Saúde e da Prefeitura divergem em 2021, 2022, 2024 e 2025; em 2022, a planilha estadual registra 160.397 cães e 31.205 gatos, e a série municipal, 192.337 e 42.305 (Belo Horizonte, {BH_CAMP}; Minas Gerais, 2025). Com a série municipal, a estimativa da capital aumentaria menos de 3%. Confira com a fonte local antes de uso decisório.",
+        "referencia": "BELO HORIZONTE. Secretaria Municipal de Saúde. <strong>Campanhas de vacinação raiva animal</strong>: Belo Horizonte, 1994 a 2024. Belo Horizonte: SMSA, {BH_CAMP}. Planilha eletrônica, com dados até 2025. Disponível em: https://prefeitura.pbh.gov.br/sites/default/files/estrutura-de-governo/saude/2026/23-07-26-smsa-raiva-bh-1994-2025.xlsx. Acesso em: 23 nov. 2026."
+      }
+    ],
+    "_anos_bh": "Os marcadores {BH_CENSO} e {BH_CAMP} distinguem as duas planilhas da Prefeitura de Belo Horizonte de 2026: na minuta que cita ambas, viram 2026a (Censo animal, publicada em março) e 2026b (Campanhas de vacinação, publicada em julho), pela ordem cronológica de publicação, a mesma da lista de referências da dissertação; nas demais minutas, 2026."
+  }
+}

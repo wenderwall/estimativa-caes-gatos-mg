@@ -1,0 +1,1181 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estimativa populacional de cães e gatos – MG</title>
+<style>
+:root {
+  color-scheme: light;
+  --fundo: #EEF1F0;
+  --papel: #FFFFFF;
+  --tinta: #18262B;
+  --tinta-2: #44545A;
+  --tinta-3: #5D6C72;
+  --linha: #CCD5D4;
+  --linha-forte: #9FB0B0;
+  --acento: #1B5E78;
+  --acento-escuro: #12465A;
+  --acento-claro: #BBD6E1;
+  --acento-fundo: #E4EFF3;
+  --aviso: #7A5A00;
+  --aviso-fundo: #FBF3DC;
+  --aviso-borda: #E0C46E;
+  --ok: #276749;
+  --erro: #9B2C2C;
+  --fonte-tec: "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Arial Narrow", "DejaVu Sans Condensed", sans-serif;
+  --fonte-texto: "Segoe UI", "Noto Sans", Inter, "Helvetica Neue", Arial, sans-serif;
+  --fonte-doc: "Times New Roman", "Liberation Serif", Tinos, Times, serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--fundo); }
+body { margin: 0; background: var(--fundo); color: var(--tinta); font: 16px/1.5 var(--fonte-texto); }
+h1, h2, h3, h4 { font-family: var(--fonte-tec); font-weight: 600; line-height: 1.2; margin: 0; }
+p { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+.oculto-acessivel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.envoltorio { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+
+/* cabeçalho */
+.topo { background: var(--papel); border-bottom: 1px solid var(--linha); }
+.topo .envoltorio { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: flex-end; justify-content: space-between; padding-top: 22px; padding-bottom: 18px; }
+.topo h1 { font-size: 1.6rem; letter-spacing: 0.005em; }
+.subtitulo { color: var(--tinta-2); margin-top: 4px; }
+.base { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.estado-base { color: var(--tinta-2); font-size: 0.875rem; max-width: 34ch; }
+.estado-base.erro { color: var(--erro); }
+
+.botao { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 8px 16px; border-radius: 6px; border: 1px solid var(--acento); background: var(--acento); color: #fff; cursor: pointer; font-weight: 600; }
+.botao:hover { background: var(--acento-escuro); border-color: var(--acento-escuro); }
+.botao[disabled] { background: var(--linha); border-color: var(--linha); color: var(--tinta-3); cursor: not-allowed; }
+.botao-sec { background: var(--papel); color: var(--acento); }
+.botao-sec:hover { background: var(--acento-fundo); color: var(--acento-escuro); }
+
+/* seleção do município */
+.selecao { padding: 22px 0 6px; }
+.selecao label { display: block; font-weight: 600; margin-bottom: 6px; }
+.combo { position: relative; max-width: 560px; }
+.combo input { width: 100%; min-height: 46px; padding: 10px 14px; border: 1px solid var(--linha-forte); border-radius: 6px; background: var(--papel); font-size: 1.05rem; }
+.combo input:disabled { background: #F6F7F7; color: var(--tinta-3); }
+.combo ul { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px); max-height: 320px; overflow-y: auto; margin: 0; padding: 4px 0; list-style: none; background: var(--papel); border: 1px solid var(--linha-forte); border-radius: 6px; box-shadow: 0 8px 24px rgba(24, 38, 43, 0.14); }
+.combo li { padding: 8px 14px; cursor: pointer; display: flex; justify-content: space-between; gap: 12px; }
+.combo li .cod { color: var(--tinta-3); font-size: 0.8125rem; }
+.combo li[aria-selected="true"], .combo li:hover { background: var(--acento-fundo); }
+.combo li.sem-resultado { cursor: default; color: var(--tinta-3); }
+.combo li.sem-resultado:hover { background: transparent; }
+.dica-busca { color: var(--tinta-3); font-size: 0.875rem; margin-top: 6px; }
+
+/* estado vazio */
+.vazio { margin: 18px 0 8px; padding: 28px; background: var(--papel); border: 1px dashed var(--linha-forte); border-radius: 8px; color: var(--tinta-2); }
+.vazio strong { color: var(--tinta); }
+
+/* município consultado */
+.cabecalho-mun { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 28px; padding: 18px 0 14px; border-bottom: 2px solid var(--tinta); }
+.cabecalho-mun h2 { font-size: 2.25rem; letter-spacing: -0.005em; }
+.ident { display: flex; flex-wrap: wrap; gap: 6px 28px; margin: 0; }
+.ident div { display: flex; flex-direction: column; }
+.ident dt { color: var(--tinta-3); font-size: 0.8125rem; }
+.ident dd { margin: 0; font-family: var(--fonte-tec); font-size: 1.05rem; }
+
+.grade { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; padding-top: 20px; }
+.bloco { background: var(--papel); border: 1px solid var(--linha); border-radius: 8px; padding: 18px 20px 20px; margin-bottom: 20px; }
+.bloco > h3 { font-size: 1.15rem; }
+.bloco > .apoio { color: var(--tinta-3); font-size: 0.875rem; margin-top: 2px; }
+.nota { color: var(--tinta-2); font-size: 0.875rem; margin-top: 12px; padding-left: 12px; border-left: 3px solid var(--linha); max-width: 78ch; }
+
+/* ficha de estimativas com régua */
+.ficha { margin-top: 14px; }
+.linha-est { display: grid; grid-template-columns: 190px 110px minmax(150px, 1fr) 186px; gap: 6px 18px; align-items: center; padding: 12px 0; border-top: 1px solid var(--linha); }
+.linha-est:first-child { border-top: 0; }
+.rotulo-est { font-weight: 600; }
+.rotulo-est .unid { display: block; font-weight: 400; color: var(--tinta-3); font-size: 0.8125rem; }
+.valor-est { font-family: var(--fonte-tec); font-size: 1.7rem; font-weight: 600; text-align: right; line-height: 1.1; }
+.faixa-est { font-size: 0.875rem; color: var(--tinta-2); }
+.faixa-est b { display: block; font-weight: 400; color: var(--tinta-3); font-size: 0.75rem; }
+.selo { display: inline-block; margin-top: 4px; padding: 2px 7px; border: 1px solid var(--aviso-borda); background: var(--aviso-fundo); color: var(--aviso); border-radius: 3px; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.04em; line-height: 1.4; }
+.instavel { display: block; margin-top: 3px; color: var(--aviso); font-size: 0.75rem; font-weight: 600; }
+.aviso-periodo { margin: 14px 0 0; padding: 8px 12px; font-size: 0.875rem; color: var(--tinta-2); background: var(--acento-fundo); border-left: 4px solid var(--acento); border-radius: 0 5px 5px 0; max-width: 110ch; }
+.alertas { margin: 12px 0 0; padding: 10px 16px 12px; background: var(--aviso-fundo); border: 1px solid var(--aviso-borda); border-left: 6px solid var(--aviso); border-radius: 6px; font-size: 0.9rem; }
+.alertas h3 { font-size: 1rem; color: var(--aviso); }
+.alertas ul { margin: 6px 0 0; padding-left: 20px; }
+.alertas li { margin: 4px 0; max-width: 110ch; }
+.regua { position: relative; height: 26px; }
+.regua .trilho { position: absolute; left: 0; right: 0; top: 12px; height: 2px; background: var(--linha); }
+.regua .faixa { position: absolute; top: 8px; height: 10px; border-radius: 5px; background: var(--acento-claro); min-width: 4px; }
+.regua .mediana { position: absolute; top: 3px; width: 2px; height: 20px; margin-left: -1px; background: var(--acento); border-radius: 1px; }
+.eixo { display: grid; grid-template-columns: 190px 110px minmax(150px, 1fr) 186px; gap: 0 18px; border-top: 1px solid var(--linha); padding-top: 4px; }
+.eixo .marcas { grid-column: 3; display: flex; justify-content: space-between; color: var(--tinta-3); font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+.escala-propria { grid-column: 3; display: flex; justify-content: space-between; color: var(--tinta-3); font-size: 0.75rem; margin-top: -2px; }
+
+/* indicadores */
+.indicadores { margin: 12px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
+.indicadores div { padding: 10px 0; border-top: 1px solid var(--linha); }
+.indicadores dt { color: var(--tinta-2); font-size: 0.875rem; }
+.indicadores dd { margin: 2px 0 0; font-family: var(--fonte-tec); font-size: 1.3rem; }
+.indicadores dd small { display: block; font-family: var(--fonte-texto); font-size: 0.8125rem; color: var(--tinta-3); }
+
+/* tabelas */
+.rolagem { overflow-x: auto; margin-top: 12px; }
+table.tab { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.tab caption { text-align: left; color: var(--tinta-3); font-size: 0.8125rem; padding-bottom: 6px; }
+.tab th, .tab td { padding: 8px 10px; border-bottom: 1px solid var(--linha); vertical-align: top; }
+.tab thead th { text-align: left; font-weight: 600; color: var(--tinta-2); border-bottom: 2px solid var(--linha-forte); font-size: 0.8125rem; }
+.tab td.num, .tab th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* premissas */
+.coluna-premissas { position: sticky; top: 16px; }
+.premissas { background: var(--papel); border: 1px solid var(--linha); border-radius: 8px; padding: 18px 18px 16px; }
+.premissas h3 { font-size: 1.15rem; }
+.premissa { padding: 12px 0; border-top: 1px solid var(--linha); }
+.premissa:first-of-type { border-top: 0; }
+.premissa label { font-weight: 600; font-size: 0.9375rem; }
+.controle { display: grid; grid-template-columns: 1fr 86px; gap: 10px; align-items: center; margin-top: 4px; }
+.controle input[type="range"] { width: 100%; accent-color: var(--acento); }
+.controle input[type="number"] { width: 100%; padding: 6px 8px; border: 1px solid var(--linha-forte); border-radius: 5px; text-align: right; font-variant-numeric: tabular-nums; }
+.origem { color: var(--tinta-3); font-size: 0.8125rem; margin-top: 4px; }
+.estado-premissas { margin-top: 10px; font-size: 0.875rem; padding: 8px 10px; border-radius: 5px; background: var(--acento-fundo); color: var(--acento-escuro); }
+.estado-premissas.alteradas { background: var(--aviso-fundo); color: var(--aviso); border: 1px solid var(--aviso-borda); }
+.premissas .botao { margin-top: 12px; width: 100%; }
+.nota-cobertura { margin-top: 8px; font-size: 0.8125rem; color: var(--tinta-2); background: #F5F7F7; padding: 8px 10px; border-radius: 5px; }
+
+/* ressalvas */
+.ressalvas { background: var(--papel); border: 1px solid var(--linha); border-left: 6px solid var(--aviso-borda); border-radius: 8px; padding: 16px 20px; margin: 4px 0 20px; }
+.ressalvas h3 { font-size: 1.1rem; }
+.ressalvas ul { margin: 8px 0 0; padding-left: 20px; }
+.ressalvas li { margin: 4px 0; max-width: 92ch; }
+
+/* minuta */
+.minuta { background: var(--papel); border: 1px solid var(--linha); border-radius: 8px; padding: 18px 20px 22px; margin-bottom: 20px; }
+.minuta > h3 { font-size: 1.15rem; }
+.minuta > .apoio { color: var(--tinta-3); font-size: 0.875rem; margin-top: 2px; max-width: 80ch; }
+.campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; margin-top: 14px; }
+.campos fieldset { border: 1px solid var(--linha); border-radius: 6px; margin: 0 0 14px; padding: 10px 14px 12px; min-width: 0; }
+.campos legend { font-weight: 600; padding: 0 6px; }
+.campo { display: flex; flex-direction: column; margin-top: 8px; }
+.campo label { font-size: 0.875rem; color: var(--tinta-2); }
+.campo input, .campo textarea { padding: 7px 10px; border: 1px solid var(--linha-forte); border-radius: 5px; background: var(--papel); }
+.campo textarea { min-height: 96px; resize: vertical; }
+.largo { grid-column: 1 / -1; }
+.acoes { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-top: 4px; }
+.acoes label { display: inline-flex; gap: 8px; align-items: center; }
+.brasao-acoes { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: 10px; }
+.brasao-acoes .estado { font-size: 0.8125rem; color: var(--tinta-3); }
+
+/* documento (pré-visualização da minuta) */
+.folha-envoltorio { margin-top: 18px; background: #DDE3E2; border-radius: 8px; padding: 22px 12px; overflow-x: auto; }
+.doc { background: #fff; color: #000; width: 100%; max-width: 21cm; margin: 0 auto; padding: 2.2cm 2cm 2cm 2.6cm; font: 12pt/1.5 var(--fonte-doc); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18); position: relative; }
+.doc p { margin: 0 0 0.6em; text-align: justify; }
+.doc h4 { font-family: var(--fonte-doc); font-size: 12pt; font-weight: 700; margin: 1.1em 0 0.5em; }
+.doc .cab-inst { display: flex; gap: 14px; align-items: center; justify-content: center; text-align: center; margin-bottom: 1.2em; }
+.doc .cab-inst img { max-height: 2.2cm; max-width: 2.2cm; object-fit: contain; }
+.doc .cab-inst p { margin: 0; text-align: center; font-weight: 700; line-height: 1.3; }
+.doc .titulo-doc { text-align: center; font-weight: 700; margin: 0.6em 0 0.2em; }
+.doc .assunto { text-align: center; margin-bottom: 1em; }
+.doc table { width: 100%; border-collapse: collapse; font-size: 10pt; line-height: 1.3; margin: 0.4em 0 0.8em; }
+.doc th, .doc td { border: 1px solid #000; padding: 3pt 5pt; vertical-align: top; }
+.doc th { font-weight: 700; text-align: left; }
+.doc td.num, .doc th.num { text-align: right; white-space: nowrap; }
+.doc .id-tab td:first-child { width: 28%; font-weight: 700; }
+.doc ul { margin: 0 0 0.6em; padding-left: 1.4em; }
+.doc li { margin: 0.2em 0; text-align: justify; }
+.doc .ref { text-align: left; margin: 0 0 0.8em; line-height: 1.15; }
+.doc .nota-tab { font-size: 10pt; line-height: 1.3; text-align: justify; margin-top: -0.4em; }
+.doc .marcador { white-space: pre-wrap; }
+.doc .assinatura { margin-top: 1.4em; text-align: center; }
+.doc .assinatura p { text-align: center; margin: 0; }
+.doc .linha-assin { margin: 1.8em auto 0.3em; width: 60%; border-top: 1px solid #000; }
+.aviso-final { color: var(--tinta-2); font-size: 0.8125rem; margin-top: 8px; max-width: 80ch; }
+.doc .marca-tela { position: absolute; top: 0.8cm; left: 0; right: 0; text-align: center; color: #8a8a8a; font: 600 9pt/1 var(--fonte-texto); letter-spacing: 0.3em; }
+.doc .vazio-doc { color: #555; font-style: italic; text-align: center; }
+
+/* conferência */
+.conferencia { background: var(--papel); border: 1px solid var(--linha); border-radius: 8px; padding: 0 20px; margin-bottom: 20px; }
+.conferencia summary { cursor: pointer; padding: 14px 0; font-family: var(--fonte-tec); font-weight: 600; font-size: 1.1rem; }
+.conferencia .conteudo { padding-bottom: 18px; }
+.conferencia h4 { font-size: 1rem; margin: 12px 0 4px; }
+.situacao { white-space: nowrap; font-weight: 600; }
+.situacao.ok { color: var(--ok); }
+.situacao.falha { color: var(--erro); }
+.situacao.simulacao { color: var(--aviso); }
+.conferencia .apoio { color: var(--tinta-2); font-size: 0.875rem; margin-bottom: 8px; max-width: 92ch; }
+.progresso { margin-top: 10px; color: var(--tinta-2); font-size: 0.875rem; }
+
+/* rodapé */
+.rodape { border-top: 1px solid var(--linha); background: var(--papel); }
+.rodape .envoltorio { padding-top: 18px; padding-bottom: 26px; font-size: 0.875rem; color: var(--tinta-2); }
+.rodape h3 { font-size: 1rem; color: var(--tinta); margin-bottom: 6px; }
+.rodape ul { margin: 0; padding-left: 18px; }
+.rodape li { margin: 2px 0; }
+.rodape .versao { margin-top: 10px; color: var(--tinta-3); }
+
+@media (max-width: 980px) {
+  .grade { grid-template-columns: minmax(0, 1fr); }
+  .coluna-premissas { position: static; }
+}
+@media (max-width: 760px) {
+  .topo h1 { font-size: 1.35rem; }
+  .cabecalho-mun h2 { font-size: 1.75rem; }
+  .linha-est { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
+  .linha-est .regua { grid-column: 1 / -1; }
+  .linha-est .faixa-est { grid-column: 1 / -1; }
+  .eixo { grid-template-columns: minmax(0, 1fr); }
+  .eixo .marcas, .escala-propria { grid-column: 1; }
+  .linha-est .escala-propria { grid-column: 1 / -1; }
+  .indicadores { grid-template-columns: minmax(0, 1fr); }
+  .campos { grid-template-columns: minmax(0, 1fr); }
+  .bloco, .minuta, .premissas { padding-left: 14px; padding-right: 14px; }
+  .doc { padding: 1.2cm 0.9cm; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+
+@media print {
+  @page { size: A4; margin: 3cm 2cm 2cm 3cm; @bottom-right { content: "Página " counter(page) " de " counter(pages); font: 9pt "Times New Roman", "Liberation Serif", serif; color: #555; } }
+  html, body { background: #fff !important; }
+  body { font-size: 12pt; }
+  .nao-imprime { display: none !important; }
+  .minuta { border: 0; padding: 0; margin: 0; background: #fff; }
+  .folha-envoltorio { background: none; padding: 0; margin: 0; overflow: visible; }
+  .doc { box-shadow: none; padding: 0; max-width: none; width: auto; }
+  .doc .marca-tela { display: none; }
+  .envoltorio { padding: 0; max-width: none; }
+  .doc h4 { break-after: avoid; }
+  .doc table, .doc .assinatura, .doc .ref, .doc li, .doc .fecho { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<header class="topo nao-imprime">
+  <div class="envoltorio">
+    <div>
+      <h1>Estimativa populacional de cães e gatos com tutor</h1>
+      <p class="subtitulo">Apoio à decisão – Saúde Única – Minas Gerais</p>
+    </div>
+    <div class="base">
+      <p id="estado-base" class="estado-base" role="status">Base de dados não carregada</p>
+      <button type="button" id="botao-carregar" class="botao botao-sec">Carregar base de dados</button>
+      <input type="file" id="arquivo-base" accept=".csv,text/csv" class="oculto-acessivel" tabindex="-1" aria-hidden="true">
+    </div>
+  </div>
+</header>
+
+<main class="envoltorio">
+  <section class="selecao nao-imprime" aria-label="Seleção do município">
+    <label for="busca" id="rotulo-busca">Município</label>
+    <div class="combo">
+      <input id="busca" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="lista-mun" autocomplete="off" spellcheck="false" placeholder="Digite o nome ou o código do município" disabled>
+      <ul id="lista-mun" role="listbox" aria-labelledby="rotulo-busca" hidden></ul>
+    </div>
+    <p class="dica-busca">A busca ignora acentos e aceita o código do IBGE.</p>
+  </section>
+
+  <section id="vazio" class="vazio nao-imprime">
+    <p id="texto-vazio"><strong>Carregue a base de dados para começar.</strong> Use o botão “Carregar base de dados” e selecione o arquivo <code>base_consulta.csv</code> da pasta <code>interface</code>.</p>
+  </section>
+
+  <div id="consulta" class="nao-imprime" hidden>
+    <div class="cabecalho-mun">
+      <h2 id="nome-mun"></h2>
+      <dl class="ident">
+        <div><dt>Código do IBGE</dt><dd id="id-cod"></dd></div>
+        <div><dt id="rotulo-pop">População residente</dt><dd id="id-pop"></dd></div>
+        <div><dt>Origem da estimativa felina</dt><dd id="id-origem"></dd></div>
+      </dl>
+    </div>
+    <p id="anuncio" class="oculto-acessivel" aria-live="polite"></p>
+    <p id="aviso-periodo" class="aviso-periodo"></p>
+    <section id="alertas" class="alertas" aria-labelledby="t-alertas" hidden>
+      <h3 id="t-alertas">Alerta de registro</h3>
+      <ul id="lista-alertas"></ul>
+    </section>
+
+    <div class="grade">
+      <div class="coluna-resultados">
+        <section class="bloco" aria-labelledby="t-pop">
+          <h3 id="t-pop">Populações estimadas</h3>
+          <p class="apoio">Mediana e intervalo de 95% (simulação), as três na mesma escala.</p>
+          <div class="ficha" id="ficha-pop"></div>
+          <div class="eixo" aria-hidden="true"><div class="marcas" id="eixo-pop"></div></div>
+        </section>
+
+        <section class="bloco" aria-labelledby="t-cen">
+          <h3 id="t-cen">Cenário de esforço de esterilização e unidades fixas equivalentes</h3>
+          <p class="apoio">Cada linha tem escala própria.</p>
+          <div class="ficha" id="ficha-cen"></div>
+          <p class="nota" id="nota-cenario"></p>
+          <p class="nota" id="nota-capacidade"></p>
+        </section>
+
+        <section class="bloco" aria-labelledby="t-hab">
+          <h3 id="t-hab">Indicadores por habitante e porte de referência</h3>
+          <dl class="indicadores" id="indicadores"></dl>
+          <p class="nota">Porte de referência da unidade de vigilância pelo critério populacional do manual federal; não indica quantidade de estruturas, profissionais ou capacidade de acolhimento.</p>
+        </section>
+
+        <section class="bloco" aria-labelledby="t-normas">
+          <h3 id="t-normas">Referências normativas (comparação)</h3>
+          <div class="rolagem"><table class="tab" id="tab-normas"></table></div>
+          <p class="nota">Convenções administrativas, apresentadas para comparação, e não como validação.</p>
+        </section>
+      </div>
+
+      <aside class="coluna-premissas" aria-labelledby="t-prem">
+        <div class="premissas">
+          <h3 id="t-prem">Premissas</h3>
+          <div id="lista-premissas"></div>
+          <p class="nota-cobertura" id="nota-cobertura"></p>
+          <p class="estado-premissas" id="estado-premissas" role="status">Premissas padrão.</p>
+          <button type="button" class="botao botao-sec" id="restaurar">Restaurar premissas padrão</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <section class="ressalvas nao-imprime" aria-labelledby="t-ress">
+    <h3 id="t-ress">Ressalvas</h3>
+    <ul id="lista-ressalvas"></ul>
+  </section>
+
+  <section class="minuta" id="minuta" aria-labelledby="t-minuta">
+    <h3 id="t-minuta" class="nao-imprime">Minuta de parecer</h3>
+    <p class="apoio nao-imprime">Preencha os campos; a minuta ao lado reúne os resultados do município e as premissas em uso. Nada do que for digitado ou carregado sai deste navegador.</p>
+    <form class="campos nao-imprime" id="form-minuta" autocomplete="off" onsubmit="return false">
+      <fieldset>
+        <legend>Cabeçalho institucional</legend>
+        <div class="campo"><label for="f-cab1">Linha 1</label><input id="f-cab1" data-campo="cab1"></div>
+        <div class="campo"><label for="f-cab2">Linha 2</label><input id="f-cab2" data-campo="cab2"></div>
+        <div class="campo"><label for="f-cab3">Linha 3</label><input id="f-cab3" data-campo="cab3"></div>
+        <div class="brasao-acoes">
+          <button type="button" class="botao botao-sec" id="botao-brasao">Escolher imagem do brasão</button>
+          <input type="file" id="arquivo-brasao" accept="image/*" class="oculto-acessivel" tabindex="-1" aria-hidden="true">
+          <button type="button" class="botao botao-sec" id="remover-brasao" hidden>Remover brasão</button>
+          <span class="estado" id="estado-brasao">Sem brasão (opcional).</span>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Identificação</legend>
+        <div class="campo"><label for="f-autos">Autos</label><input id="f-autos" data-campo="autos"></div>
+        <div class="campo"><label for="f-unidade">Unidade</label><input id="f-unidade" data-campo="unidade"></div>
+        <div class="campo"><label for="f-comarca">Comarca</label><input id="f-comarca" data-campo="comarca"></div>
+        <div class="campo"><label for="f-solicitante">Solicitante</label><input id="f-solicitante" data-campo="solicitante"></div>
+        <div class="campo"><label for="f-data">Data</label><input id="f-data" data-campo="data"></div>
+      </fieldset>
+      <fieldset class="largo">
+        <legend>Fundamentação normativa</legend>
+        <div class="campo"><label for="f-fund">Texto livre, a cargo do analista</label><textarea id="f-fund" data-campo="fund">[FUNDAMENTAÇÃO NORMATIVA A INSERIR PELO ANALISTA]</textarea></div>
+      </fieldset>
+      <fieldset class="largo">
+        <legend>Assinatura</legend>
+        <div class="campos" style="margin-top:0">
+          <div class="campo"><label for="f-nome">Nome</label><input id="f-nome" data-campo="nome"></div>
+          <div class="campo"><label for="f-cargo">Cargo</label><input id="f-cargo" data-campo="cargo"></div>
+          <div class="campo"><label for="f-registro">Registro</label><input id="f-registro" data-campo="registro"></div>
+          <div class="campo"><label for="f-local">Local e data</label><input id="f-local" data-campo="local"></div>
+        </div>
+      </fieldset>
+      <div class="acoes largo">
+        <label><input type="checkbox" id="f-final"> Versão revisada para assinatura (retira a marca “MINUTA”)</label>
+        <button type="button" class="botao" id="imprimir" disabled>Gerar minuta para impressão</button>
+      </div>
+      <p class="aviso-final largo">A retirada da marca não substitui a revisão técnica, a fundamentação e a assinatura do responsável. A ferramenta oferece subsídio técnico, e não ato institucional.</p>
+    </form>
+    <div class="folha-envoltorio">
+      <article class="doc" id="doc" aria-label="Pré-visualização da minuta"></article>
+    </div>
+  </section>
+
+  <details class="conferencia nao-imprime" id="conferencia">
+    <summary>Conferência da implementação</summary>
+    <div class="conteudo">
+      <p class="apoio">Testes de aceitação com as premissas padrão, comparados aos valores da base de consulta. Tolerâncias: 1,5% para as medianas e 3% para os extremos do intervalo.</p>
+      <p class="apoio">A base foi gravada com 10.000 sorteios de outro gerador pseudoaleatório, e os extremos de intervalos largos têm erro de simulação que pode superar 3% em cada execução. Fora da tolerância nominal, a diferença é aceita como erro de simulação quando não excede três erros-padrão da diferença entre duas execuções independentes; na conferência de todos os municípios, que reúne 6.824 comparações, o limite é de 4,5 erros-padrão (correção de Bonferroni).</p>
+      <div class="rolagem"><table class="tab" id="tab-testes"></table></div>
+      <p id="conf-porte" class="progresso"></p>
+      <h4>Todos os municípios</h4>
+      <p class="apoio">Repete o cálculo nos municípios da base e compara oito grandezas com os valores gravados. Leva alguns segundos.</p>
+      <button type="button" class="botao botao-sec" id="conferir-todos" disabled>Conferir todos os municípios</button>
+      <p id="progresso-todos" class="progresso" role="status"></p>
+      <div class="rolagem"><table class="tab" id="tab-todos"></table></div>
+    </div>
+  </details>
+</main>
+
+<footer class="rodape nao-imprime">
+  <div class="envoltorio">
+    <h3>Fontes</h3>
+    <ul id="rodape-fontes"></ul>
+    <p class="versao" id="versao-base"></p>
+    <p class="versao" id="versao-ferramenta"></p>
+  </div>
+</footer>
+
+<style id="estilo-marca" media="print">@page { @top-center { content: "MINUTA"; font: 600 9pt Arial, "Liberation Sans", sans-serif; letter-spacing: 0.3em; color: #777; } }</style>
+<script type="application/json" id="metadados-embutidos">{"ferramenta":{"nome":"Estimativa populacional de cães e gatos com tutor – Minas Gerais","versao":"2.2.1","licenca_codigo":"MIT","licenca_dados":"CC BY 4.0","licenca_situacao":"adotadas pelos titulares, UFMG e MPMG"},"base":{"versao":"v8","data":"2026-11-26","rotulo":"Base de consulta v8 – 26 nov. 2026","rotulo_texto":"base de consulta v8, de 26 de novembro de 2026","arquivo":"base_consulta_v8.csv","rotulo_populacao":"População residente (referência 2022)","ano_populacao_texto":"referência 2022","n_municipios":853},"motor":{"sorteios":10000,"semente":42,"cobertura_caes":{"valor":0.855,"ic95":[0.842,0.867]},"cobertura_gatos":{"valor":0.673,"ic95":[0.647,0.698]},"truncamento_cobertura":[0.4,1.0],"taxa_esterilizacao":0.15,"capacidade_diaria":24,"dias_uteis":264},"anos":{"referencia":[2018,2021,2022,2023,2024,2025],"referencia_texto":"de 2018 e de 2021 a 2025","atipicos":[2019,2020],"atipicos_texto":"de 2019 e de 2020","periodo_texto":"de 2018 a 2025"},"substituicoes_por_ano":{"2018":1,"2022":528},"confrontos":{"detalhe":[{"municipio":"LAGOA SANTA","rotulo":"2017/2018","erro_caes":-0.04378364842869664,"erro_gatos":-0.46449438202247184,"razao_caes":0.817515963440591,"razao_gatos":0.3609550561797753},{"municipio":"LAGOA SANTA","rotulo":"2022","erro_caes":-0.17201864700780567,"erro_gatos":-0.5241138292561158,"razao_caes":0.7078816131830009,"razao_gatos":0.32076884672990513},{"municipio":"BELO HORIZONTE","rotulo":"2018","erro_caes":-0.2824684960095477,"erro_gatos":-0.3917238356582057,"razao_caes":0.6134453191564047,"razao_gatos":0.40963964478999926},{"municipio":"BELO HORIZONTE","rotulo":"média de 2018 e de 2021 a 2025","erro_caes":-0.34591441952468216,"erro_gatos":-0.499942819096855,"razao_caes":0.5592029554644093,"razao_gatos":0.3367602710218149}],"municipios_texto":"Lagoa Santa e Belo Horizonte","caes":{"todos_negativos":true,"todos_positivos":false,"min_abs":4,"max_abs":35,"min":-34.6,"max":-4.4,"razao_min":56,"razao_max":82},"gatos":{"todos_negativos":true,"todos_positivos":false,"min_abs":39,"max_abs":52,"min":-52.4,"max":-39.2,"razao_min":32,"razao_max":41}},"alertas":{"3106200":[{"especie":"cães e gatos","origem":"fonte municipal","texto":"As séries de vacinados da Secretaria de Estado de Saúde e da Prefeitura divergem em 2021, 2022, 2024 e 2025; em 2022, a planilha estadual registra 160.397 cães e 31.205 gatos, e a série municipal, 192.337 e 42.305 (Belo Horizonte, {BH_CAMP}; Minas Gerais, 2025). Com a série municipal, a estimativa da capital aumentaria menos de 3%. Confira com a fonte local antes de uso decisório.","referencia":"BELO HORIZONTE. Secretaria Municipal de Saúde. <strong>Campanhas de vacinação raiva animal<\/strong>: Belo Horizonte, 1994 a 2024. Belo Horizonte: SMSA, {BH_CAMP}. Planilha eletrônica, com dados até 2025. Disponível em: https://prefeitura.pbh.gov.br/sites/default/files/estrutura-de-governo/saude/2026/23-07-26-smsa-raiva-bh-1994-2025.xlsx. Acesso em: 23 nov. 2026."}],"3113701":[{"especie":"cães","origem":"divergência entre as fontes","texto":"Em 2018, o número de cães vacinados da fonte federal (6.688) divergiu do da planilha estadual (4.633) sem mecanismo de erro identificado, e adotou-se o valor estadual pela regra geral; com o valor federal, a média canina dos anos de referência variaria +6,8%. Confira o registro com os órgãos gestores antes de uso decisório."}],"3126703":[{"especie":"cães","origem":"divergência entre as fontes","texto":"Em 2022, o número de cães vacinados da fonte federal (1.537) divergiu do da planilha estadual (10.215) sem mecanismo de erro identificado, e adotou-se o valor estadual pela regra geral; com o valor federal, a média canina dos anos de referência variaria −16,3%. Confira o registro com os órgãos gestores antes de uso decisório."}],"3126752":[{"especie":"cães","origem":"divergência entre as fontes","texto":"Em 2022, o número de cães vacinados da fonte federal (1.867) divergiu do da planilha estadual (1.641) sem mecanismo de erro identificado, e adotou-se o valor estadual pela regra geral; com o valor federal, a média canina dos anos de referência variaria +2,4%. Confira o registro com os órgãos gestores antes de uso decisório."}],"3127008":[{"especie":"cães","origem":"divergência entre as fontes","texto":"Em 2022, o número de cães vacinados da fonte federal (1.644) divergiu do da planilha estadual (2.463) sem mecanismo de erro identificado, e adotou-se o valor estadual pela regra geral; com o valor federal, a média canina dos anos de referência variaria −5,3%. Confira o registro com os órgãos gestores antes de uso decisório."}],"3132602":[{"especie":"cães","origem":"divergência entre as fontes","texto":"Em 2022, o número de cães vacinados da fonte federal (3.695) divergiu do da planilha estadual (902) sem mecanismo de erro identificado, e adotou-se o valor estadual pela regra geral; com o valor federal, a média canina dos anos de referência variaria +53,7%. Confira o registro com os órgãos gestores antes de uso decisório."}],"3136603":[{"especie":"cães","origem":"divergência entre as fontes","texto":"Em 2022, o número de cães vacinados da fonte federal (8.915) divergiu do da planilha estadual (1.167) sem mecanismo de erro identificado, e adotou-se o valor estadual pela regra geral; com o valor federal, a média canina dos anos de referência variaria +70,4%. Confira o registro com os órgãos gestores antes de uso decisório."}],"3139102":[{"especie":"cães","origem":"divergência entre as fontes","texto":"Em 2022, o número de cães vacinados da fonte federal (4.448) divergiu do da planilha estadual (1.907) sem mecanismo de erro identificado, e adotou-se o valor estadual pela regra geral; com o valor federal, a média canina dos anos de referência variaria +24,0%. Confira o registro com os órgãos gestores antes de uso decisório."}],"3144201":[{"especie":"cães","origem":"divergência entre as fontes","texto":"Em 2022, o número de cães vacinados da fonte federal (5.651) divergiu do da planilha estadual (406) sem mecanismo de erro identificado, e adotou-se o valor estadual pela regra geral; com o valor federal, a média canina dos anos de referência variaria +163,3%. Confira o registro com os órgãos gestores antes de uso decisório."}],"3144805":[{"especie":"cães","origem":"divergência entre as fontes","texto":"Em 2022, o número de cães vacinados da fonte federal (847) divergiu do da planilha estadual (11.200) sem mecanismo de erro identificado, e adotou-se o valor estadual pela regra geral; com o valor federal, a média canina dos anos de referência variaria −15,1%. Confira o registro com os órgãos gestores antes de uso decisório."}],"3145307":[{"especie":"cães","origem":"divergência entre as fontes","texto":"Em 2022, o número de cães vacinados da fonte federal (2.778) divergiu do da planilha estadual (8.973) sem mecanismo de erro identificado, e adotou-se o valor estadual pela regra geral; com o valor federal, a média canina dos anos de referência variaria −11,6%. Confira o registro com os órgãos gestores antes de uso decisório."}],"3146107":[{"especie":"cães","origem":"divergência entre as fontes","texto":"Em 2022, o número de cães vacinados da fonte federal (1.454) divergiu do da planilha estadual (7.388) sem mecanismo de erro identificado, e adotou-se o valor estadual pela regra geral; com o valor federal, a média canina dos anos de referência variaria −11,2%. Confira o registro com os órgãos gestores antes de uso decisório."}],"3146255":[{"especie":"cães","origem":"divergência entre as fontes","texto":"Em 2022, o número de cães vacinados da fonte federal (4.310) divergiu do da planilha estadual (1.703) sem mecanismo de erro identificado, e adotou-se o valor estadual pela regra geral; com o valor federal, a média canina dos anos de referência variaria +25,7%. Confira o registro com os órgãos gestores antes de uso decisório."}],"3148004":[{"especie":"gatos","origem":"fonte municipal","texto":"A planilha estadual de 2021 registra 10.200 gatos vacinados, número idêntico ao de animais da zona rural no censo municipal daquele ano, divulgado pela Prefeitura (Rocha, 2022) e cerca de duas vezes e meia o dos anos seguintes, coincidência que sugere erro de transcrição; sem esse registro, a estimativa felina cairia de cerca de 7,2 mil para 5,6 mil gatos. Confirme o registro com os órgãos gestores antes de uso decisório.","referencia":"ROCHA, F. Patos de Minas tem mais de 44 mil cães e gatos domiciliados, informa Censo da Prefeitura. <strong>Patos Hoje<\/strong>, Patos de Minas, 22 jun. 2022. Disponível em: https://patoshoje.com.br/noticias/patos-de-minas-tem-mais-de-44-mil-caes-e-gatos-domiciliados-informa-censo-da-prefeitura-74133.html. Acesso em: 23 nov. 2026."}],"3148400":[{"especie":"cães","origem":"divergência entre as fontes","texto":"Em 2022, o número de cães vacinados da fonte federal (1.517) divergiu do da planilha estadual (2.163) sem mecanismo de erro identificado, e adotou-se o valor estadual pela regra geral; com o valor federal, a média canina dos anos de referência variaria −5,9%. Confira o registro com os órgãos gestores antes de uso decisório."}],"3152303":[{"especie":"cães","origem":"divergência entre as fontes","texto":"Em 2022, o número de cães vacinados da fonte federal (5.059) divergiu do da planilha estadual (3.166) sem mecanismo de erro identificado, e adotou-se o valor estadual pela regra geral; com o valor federal, a média canina dos anos de referência variaria +10,8%. Confira o registro com os órgãos gestores antes de uso decisório."}],"3157609":[{"especie":"cães","origem":"divergência entre as fontes","texto":"Em 2022, o número de cães vacinados da fonte federal (1.310) divergiu do da planilha estadual (1.064) sem mecanismo de erro identificado, e adotou-se o valor estadual pela regra geral; com o valor federal, a média canina dos anos de referência variaria +4,1%. Confira o registro com os órgãos gestores antes de uso decisório."}],"3163201":[{"especie":"cães","origem":"divergência entre as fontes","texto":"Em 2022, o número de cães vacinados da fonte federal (662) divergiu do da planilha estadual (939) sem mecanismo de erro identificado, e adotou-se o valor estadual pela regra geral; com o valor federal, a média canina dos anos de referência variaria −5,2%. Confira o registro com os órgãos gestores antes de uso decisório."}],"3166808":[{"especie":"cães","origem":"divergência entre as fontes","texto":"Em 2022, o número de cães vacinados da fonte federal (1.590) divergiu do da planilha estadual (2.332) sem mecanismo de erro identificado, e adotou-se o valor estadual pela regra geral; com o valor federal, a média canina dos anos de referência variaria −5,3%. Confira o registro com os órgãos gestores antes de uso decisório."}],"3167202":[{"especie":"cães","origem":"divergência entre as fontes","texto":"Em 2022, o número de cães vacinados da fonte federal (2.928) divergiu do da planilha estadual (32.818) sem mecanismo de erro identificado, e adotou-se o valor estadual pela regra geral; com o valor federal, a média canina dos anos de referência variaria −15,7%. Confira o registro com os órgãos gestores antes de uso decisório."}],"3167806":[{"especie":"cães","origem":"divergência entre as fontes","texto":"Em 2022, o número de cães vacinados da fonte federal (1.153) divergiu do da planilha estadual (2.455) sem mecanismo de erro identificado, e adotou-se o valor estadual pela regra geral; com o valor federal, a média canina dos anos de referência variaria −9,6%. Confira o registro com os órgãos gestores antes de uso decisório."}]},"imputacao":{"regra":"gatos = cães × razao_vacinados_gato_cao × (cobertura canina ÷ cobertura felina adotadas)","razao_vacinados_gato_cao":0.17559805944348408,"razao_apoio_padrao":0.22308520181898794,"cobertura_caes":0.855,"cobertura_gatos":0.673,"municipios":[]},"textos":{"citacao_caes":"Brasil, 2026","citacao_gatos":"Minas Gerais, 2025","citacao_cobertura":"Rhode; Wagner, 2025","citacao_porte":"Brasil, 2017","ressalva_cobertura":"A estimativa usa a vacinação domiciliar da Pesquisa Nacional de Saúde como cobertura de campanha","ressalva_correcao":"Base corrigida: em 2022, registros da fonte federal deslocados foram substituídos pelos valores das planilhas estaduais.","correcao_minuta":"na qual os registros da fonte federal de 2022 deslocados foram substituídos pelos valores das planilhas estaduais","cobertura_origem":"Pesquisa Nacional de Saúde de 2019","cobertura_descricao":"proporção de domicílios com todos os cães vacinados na região Sudeste","fontes_premissas":{"cobC":"PNS 2019, Sudeste (Rhode; Wagner, 2025)","cobG":"PNS 2019, Sudeste (Rhode; Wagner, 2025)","taxa":"Cenário gerencial de esforço","cap":"Guia de manejo ético do MPMG (Minas Gerais, 2019)","uteis":"12 meses de 22 dias úteis"},"rodape_fontes":["Cães vacinados: Ministério da Saúde, Fala.BR, NUP 25072.025854/2026-23.","Gatos vacinados e população: SES-MG, planilhas de campanha 2018–2025.","Cobertura de referência: Rhode e Wagner (2025).","Porte da unidade de vigilância: Brasil (2017)."],"confrontos_citacoes":"Os confrontos mencionados referem-se aos levantamentos de Lagoa Santa de 2017/2018 e de 2022 (Lagoa Santa, [2018?], 2026) e aos censos animais de Belo Horizonte, o de 2018 e a média dos de 2018 e de 2021 a 2025 (Begalli, 2020; Belo Horizonte, {BH_CENSO}).","referencias_minuta":["BEGALLI, J. H. <strong>Manejo populacional de cães e gatos<\/strong>: análise do controle reprodutivo em Belo Horizonte – Minas Gerais. 2020. Tese (Doutorado em Ciência Animal) – Escola de Veterinária, Universidade Federal de Minas Gerais, Belo Horizonte, 2020.","BELO HORIZONTE. Secretaria Municipal de Saúde. <strong>Censo animal<\/strong>: Belo Horizonte, 2007 a 2025. Belo Horizonte: SMSA, {BH_CENSO}. Planilha eletrônica. Disponível em: https://prefeitura.pbh.gov.br/sites/default/files/estrutura-de-governo/saude/2026/11-3-26_smsa_censo-animal-2007-2025.xlsx. Acesso em: 23 nov. 2026.","BRASIL. Ministério da Saúde. <strong>Manual de normas técnicas para estruturas físicas de unidades de vigilância de zoonoses<\/strong>. Brasília, DF: Ministério da Saúde, 2017.","BRASIL. Ministério da Saúde. Secretaria de Vigilância em Saúde e Ambiente. Coordenação-Geral de Vigilância de Zoonoses e Doenças de Transmissão Hídrica e Alimentar. <strong>Formulário<\/strong>: resposta ao cidadão nº 0055203316. Pedido de acesso à informação, protocolo NUP 25072.025854/2026-23. Brasília, DF, 2026.","LAGOA SANTA. Prefeitura Municipal. <strong>Resposta ao pedido de acesso à informação nº 202601181000000083400025008<\/strong>: censo animal de 2022. Lagoa Santa: Portal da Transparência, 11 maio 2026.","LAGOA SANTA. Secretaria Municipal de Saúde. <strong>Censo animal<\/strong>: Lagoa Santa 2017/2018. Lagoa Santa: SMS, [2018?].","MINAS GERAIS. Ministério Público do Estado de Minas Gerais. <strong>Guia prático<\/strong>: políticas de manejo ético populacional de cães e gatos em Minas Gerais. 1. ed. Belo Horizonte: Procuradoria-Geral de Justiça, 2019.","MINAS GERAIS. Secretaria de Estado de Saúde. <strong>Resultado da campanha de vacinação antirrábica animal por município<\/strong>: 2018 a 2025. Belo Horizonte: SES-MG, 2025. Planilhas eletrônicas obtidas pelo Serviço de Informação ao Cidadão.","RHODE, L. E.; WAGNER, K. J. P. Vacinação antirrábica de cães e gatos domésticos: análise da cobertura vacinal e das características dos chefes de domicílios brasileiros que vacinam seus animais. <strong>Hygeia<\/strong>, Uberlândia, v. 21, e2101, 2025. DOI: 10.14393/Hygeia2172417."],"citacao_capacidade":"Minas Gerais, 2019","alertas_registro":[{"cod7":"3148004","municipio":"PATOS DE MINAS","especie":"gatos","texto":"A planilha estadual de 2021 registra 10.200 gatos vacinados, número idêntico ao de animais da zona rural no censo municipal daquele ano, divulgado pela Prefeitura (Rocha, 2022) e cerca de duas vezes e meia o dos anos seguintes, coincidência que sugere erro de transcrição; sem esse registro, a estimativa felina cairia de cerca de 7,2 mil para 5,6 mil gatos. Confirme o registro com os órgãos gestores antes de uso decisório.","referencia":"ROCHA, F. Patos de Minas tem mais de 44 mil cães e gatos domiciliados, informa Censo da Prefeitura. <strong>Patos Hoje<\/strong>, Patos de Minas, 22 jun. 2022. Disponível em: https://patoshoje.com.br/noticias/patos-de-minas-tem-mais-de-44-mil-caes-e-gatos-domiciliados-informa-censo-da-prefeitura-74133.html. Acesso em: 23 nov. 2026."},{"cod7":"3106200","municipio":"BELO HORIZONTE","especie":"cães e gatos","texto":"As séries de vacinados da Secretaria de Estado de Saúde e da Prefeitura divergem em 2021, 2022, 2024 e 2025; em 2022, a planilha estadual registra 160.397 cães e 31.205 gatos, e a série municipal, 192.337 e 42.305 (Belo Horizonte, {BH_CAMP}; Minas Gerais, 2025). Com a série municipal, a estimativa da capital aumentaria menos de 3%. Confira com a fonte local antes de uso decisório.","referencia":"BELO HORIZONTE. Secretaria Municipal de Saúde. <strong>Campanhas de vacinação raiva animal<\/strong>: Belo Horizonte, 1994 a 2024. Belo Horizonte: SMSA, {BH_CAMP}. Planilha eletrônica, com dados até 2025. Disponível em: https://prefeitura.pbh.gov.br/sites/default/files/estrutura-de-governo/saude/2026/23-07-26-smsa-raiva-bh-1994-2025.xlsx. Acesso em: 23 nov. 2026."}],"_anos_bh":"Os marcadores {BH_CENSO} e {BH_CAMP} distinguem as duas planilhas da Prefeitura de Belo Horizonte de 2026: na minuta que cita ambas, viram 2026a (Censo animal, publicada em março) e 2026b (Campanhas de vacinação, publicada em julho), pela ordem cronológica de publicação, a mesma da lista de referências da dissertação; nas demais minutas, 2026."}}</script>
+<script type="text/csv" id="base-embutida">%%BASE_CSV%%</script>
+<script>
+'use strict';
+/* ------------------------------------------------------------------ */
+/* Parâmetros                                                           */
+/* ------------------------------------------------------------------ */
+/* Os parâmetros do motor, a versão da base e os textos que dependem do período vêm dos metadados
+   embutidos (bloco "metadados-embutidos"), gerados por atualizar.py a partir de parametros.json.
+   Para atualizar a ferramenta, não é preciso editar este arquivo: ver docs/ATUALIZACAO.md. */
+const NOME_ARQUIVO_BASE = 'base_consulta.csv', NOME_ARQUIVO_META = 'metadados.json';
+let META, VERSAO_BASE, VERSAO_BASE_TEXTO, N_SORTEIOS, SEMENTE, EP_COB, PADRAO, RESSALVAS = [], REFERENCIAS = [], ALERTAS = {};
+/* Truncamento da cobertura sorteada. A rotina da dissertação usa [0,40; 1,00]; aqui o limite
+   inferior é 0,10 para que os controles abaixo de 0,40 tenham efeito. Com as premissas padrão
+   os dois truncamentos são equivalentes: nenhum sorteio se aproxima de 0,40. */
+const COB_MIN = 0.10, COB_MAX = 1.00;
+const PREMISSAS = [
+  { id: 'cobC', rotulo: 'Cobertura canina', min: 0.40, max: 1.00, passo: 0.001, casas: 3, fonte: 'PNS 2019, Sudeste (Rhode; Wagner, 2025)' },
+  { id: 'cobG', rotulo: 'Cobertura felina', min: 0.20, max: 1.00, passo: 0.001, casas: 3, fonte: 'PNS 2019, Sudeste (Rhode; Wagner, 2025)' },
+  { id: 'taxa', rotulo: 'Taxa do cenário de esforço', min: 0.05, max: 0.30, passo: 0.005, casas: 3, casasPadrao: 2, fonte: 'Cenário gerencial de esforço' },
+  { id: 'cap', rotulo: 'Capacidade da unidade fixa (cirurgias por dia)', min: 1, max: 100, passo: 1, casas: 0, fonte: 'Guia de manejo ético do MPMG (Minas Gerais, 2019)' },
+  { id: 'uteis', rotulo: 'Dias de funcionamento no ano', min: 200, max: 365, passo: 1, casas: 0, fonte: '12 meses de 22 dias úteis' },
+];
+const COLUNAS = ['cod6', 'cod7', 'municipio', 'caes_vac_media', 'caes_vac_se', 'caes_n_anos', 'gatos_vac_media', 'gatos_vac_se', 'gatos_n_anos',
+  'gatos_origem', 'razao_apoio_gato', 'pop_humana_base', 'pop_humana_2022', 'pop_caes_med', 'pop_caes_p025', 'pop_caes_p975',
+  'pop_gatos_med', 'pop_gatos_p025', 'pop_gatos_p975', 'meta_castr_ano_med', 'unid_castracao_equiv_med', 'porte_uvz'];
+const TEXTO = ['cod6', 'cod7', 'municipio', 'gatos_origem', 'porte_uvz'];
+const PORTES = [
+  { nome: 'Canil 1', max: 30000, faixa: 'até 30.000 habitantes' },
+  { nome: 'Canil 2', max: 70000, faixa: '30.001 a 70.000 habitantes' },
+  { nome: 'UVZ 1', max: 200000, faixa: '70.001 a 200.000 habitantes' },
+  { nome: 'UVZ 2', max: 600000, faixa: '200.001 a 600.000 habitantes' },
+  { nome: 'UVZ 3', max: Infinity, faixa: 'acima de 600.000 habitantes' },
+];
+/* Razão de apoio (gatos por cão) nos municípios sem registro felino: mediana estadual das razões entre gatos e cães
+   vacinados multiplicada pelo quociente entre as coberturas canina e felina adotadas, a mesma regra da análise de
+   sensibilidade em Stata (dissertação, Tabela 6). Nas coberturas padrão, reproduz a razão da base (0,223, arredondada);
+   assim, a estimativa felina desses municípios responde à cobertura felina, e não à canina. */
+function razaoApoio(p) {
+  const imp = META && META.imputacao;
+  const rv = imp && Number.isFinite(imp.razao_vacinados_gato_cao) ? imp.razao_vacinados_gato_cao
+    : (E.linhas.length ? E.linhas[0].razao_apoio_gato * PADRAO.cobG / PADRAO.cobC : NaN);   // metadados anteriores à versão 2.1.1
+  return rv * p.cobC / p.cobG;
+}
+const ressalvaApoio = fa => `Sem registro felino municipal; gatos estimados pela razão de apoio aplicada aos cães (${fmt(fa, 3)} gato por cão nas coberturas adotadas).`;
+const TOL = { mediana: 0.015, extremo: 0.03, arredondamento: 0.05, arredondamentoUnid: 0.0005 };
+/* Extremo inferior instável: quando o intervalo de 95% é mais largo que a própria mediana, o percentil de 2,5%
+   varia muito entre simulações (dissertação, seção B.8) e não deve servir de limiar de decisão. */
+const instavel = r => r.p975 - r.p025 > r.med;
+
+/* ------------------------------------------------------------------ */
+/* Estado                                                               */
+/* ------------------------------------------------------------------ */
+const E = { linhas: [], porCod: new Map(), atual: null, res: null, prem: {}, brasao: null, campos: {}, origemBase: '', nomeArquivo: '' };
+const $ = id => document.getElementById(id);
+
+/* ------------------------------------------------------------------ */
+/* Formatação                                                           */
+/* ------------------------------------------------------------------ */
+const NF = {};
+function fmt(x, casas = 0) {
+  if (x === null || x === undefined || !isFinite(x)) return '–';
+  const k = casas;
+  if (!NF[k]) NF[k] = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: k, maximumFractionDigits: k });
+  return NF[k].format(x).replace('-', '−');
+}
+const pct = (x, casas = 1) => fmt(100 * x, casas) + '%';
+const pctTaxa = t => pct(t, Math.round(t * 1000) % 10 ? 1 : 0);
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const semAcento = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const PARTICULAS = new Set(['de', 'da', 'do', 'das', 'dos', 'e', 'del']);
+const maiuscula = p => p ? p.charAt(0).toLocaleUpperCase('pt-BR') + p.slice(1) : p;
+function nomeProprio(s) {
+  return s.toLocaleLowerCase('pt-BR').split(' ').map((w, i) => {
+    if (i > 0 && PARTICULAS.has(w)) return w;
+    return w.split('-').map((p, j) => {
+      if (p.startsWith("d'")) return "d'" + maiuscula(p.slice(2));
+      if (j > 0 && PARTICULAS.has(p)) return p;
+      return maiuscula(p);
+    }).join('-');
+  }).join(' ');
+}
+function escalaRedonda(x) {
+  if (!(x > 0)) return 1;
+  const p = Math.pow(10, Math.floor(Math.log10(x)));
+  for (const m of [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]) if (m * p >= x) return m * p;
+  return 10 * p;
+}
+
+/* ------------------------------------------------------------------ */
+/* Metadados (textos e parâmetros que dependem da base)                */
+/* ------------------------------------------------------------------ */
+function fraseConfronto() {
+  const c = META.confrontos;
+  if (!c) return null;
+  if (c.caes.todos_negativos && c.gatos.todos_negativos)
+    return `ficaram de ${c.caes.min_abs}% a ${c.caes.max_abs}% abaixo dos levantamentos para cães e de ${c.gatos.min_abs}% a ${c.gatos.max_abs}% abaixo para gatos`;
+  return `diferiram dos levantamentos de ${fmt(c.caes.min, 1)}% a ${fmt(c.caes.max, 1)}% para cães e de ${fmt(c.gatos.min, 1)}% a ${fmt(c.gatos.max, 1)}% para gatos`;
+}
+function fraseAtipicos() {
+  const a = META.anos.atipicos || [];
+  if (!a.length) return '';
+  return a.length === 1 ? `O ano ${META.anos.atipicos_texto} foi excluído por ser atípico. ` : `Os anos ${META.anos.atipicos_texto} foram excluídos por serem atípicos. `;
+}
+function aplicarMetadados(m) {
+  META = m;
+  const mo = m.motor, t = m.textos, ep = c => (c.ic95[1] - c.ic95[0]) / 3.92;
+  VERSAO_BASE = m.base.rotulo; VERSAO_BASE_TEXTO = m.base.rotulo_texto;
+  N_SORTEIOS = mo.sorteios; SEMENTE = mo.semente;
+  EP_COB = { c: ep(mo.cobertura_caes), g: ep(mo.cobertura_gatos) };
+  PADRAO = { cobC: mo.cobertura_caes.valor, cobG: mo.cobertura_gatos.valor, taxa: mo.taxa_esterilizacao, cap: mo.capacidade_diaria ?? 24, uteis: mo.dias_uteis };
+  ALERTAS = m.alertas || {};
+  E.prem = { ...PADRAO };
+  for (const p of PREMISSAS) if (t.fontes_premissas && t.fontes_premissas[p.id]) p.fonte = t.fontes_premissas[p.id];
+  REFERENCIAS = t.referencias_minuta || [];
+  const conf = fraseConfronto();
+  RESSALVAS = [
+    'Estimativa de animais <strong>com tutor</strong>; animais sem tutor não estão incluídos.',
+    esc(t.ressalva_cobertura) + (conf ? `; nos confrontos disponíveis, as estimativas ${conf}.` : '; não há levantamentos de confronto registrados nos parâmetros.'),
+    `A estimativa reflete a média das campanhas ${esc(m.anos.referencia_texto)}, e não o ano corrente; variações no alcance da campanha afetam a estimativa.`,
+    esc(t.ressalva_correcao),
+  ];
+  const c = m.confrontos;
+  $('nota-cobertura').textContent = c
+    ? `Nos confrontos com ${c.municipios_texto}, a razão entre a média de vacinados e os animais levantados foi de ${c.caes.razao_min}% a ${c.caes.razao_max}% para cães e de ${c.gatos.razao_min}% a ${c.gatos.razao_max}% para gatos, indicador exploratório, e não cobertura medida; reduzir a cobertura aumenta a estimativa.`
+    : 'Reduzir a cobertura aumenta a estimativa.';
+  $('rotulo-pop').textContent = m.base.rotulo_populacao;
+  $('aviso-periodo').textContent = `Período de referência das estimativas: campanhas antirrábicas ${m.anos.referencia_texto}. Os valores representam a média desse período e não constituem projeção para o ano corrente.`;
+  $('rodape-fontes').innerHTML = (t.rodape_fontes || []).map(x => `<li>${esc(x)}</li>`).join('');
+  $('versao-base').textContent = VERSAO_BASE;
+  $('versao-ferramenta').textContent = `Ferramenta versão ${m.ferramenta.versao}. Licenças ${m.ferramenta.licenca_situacao || 'propostas'}: ${m.ferramenta.licenca_codigo} para o código; ${m.ferramenta.licenca_dados} para as bases e a documentação.`;
+}
+
+/* ------------------------------------------------------------------ */
+/* Leitura da base                                                      */
+/* ------------------------------------------------------------------ */
+function lerCSV(texto) {
+  texto = texto.replace(/^﻿/, '');
+  const linhas = []; let campo = '', linha = [], aspas = false;
+  for (let i = 0; i < texto.length; i++) {
+    const ch = texto[i];
+    if (aspas) {
+      if (ch === '"') { if (texto[i + 1] === '"') { campo += '"'; i++; } else aspas = false; } else campo += ch;
+    } else if (ch === '"') aspas = true;
+    else if (ch === ',') { linha.push(campo); campo = ''; }
+    else if (ch === '\n' || ch === '\r') {
+      if (ch === '\r' && texto[i + 1] === '\n') i++;
+      linha.push(campo); campo = '';
+      if (linha.length > 1 || linha[0] !== '') linhas.push(linha);
+      linha = [];
+    } else campo += ch;
+  }
+  if (campo !== '' || linha.length) { linha.push(campo); if (linha.length > 1 || linha[0] !== '') linhas.push(linha); }
+  return linhas;
+}
+function montarBase(texto) {
+  const tab = lerCSV(texto);
+  if (tab.length < 2) throw new Error('o arquivo está vazio ou não é um CSV.');
+  const cab = tab[0].map(c => c.trim());
+  const faltam = COLUNAS.filter(c => !cab.includes(c));
+  if (faltam.length) throw new Error('faltam as colunas ' + faltam.join(', ') + '.');
+  const ix = Object.fromEntries(cab.map((c, i) => [c, i]));
+  const linhas = tab.slice(1).map(v => {
+    const o = {};
+    for (const c of COLUNAS) {
+      const s = (v[ix[c]] ?? '').trim();
+      o[c] = TEXTO.includes(c) ? s : (s === '' ? NaN : Number(s));
+    }
+    o.nome = nomeProprio(o.municipio);
+    o.busca = semAcento(o.municipio) + ' ' + o.cod7 + ' ' + o.cod6;
+    return o;
+  });
+  const invalidas = linhas.filter(o => !(o.caes_vac_media > 0) || !(o.caes_vac_se >= 0) || !(o.caes_n_anos >= 1));
+  if (invalidas.length) throw new Error(invalidas.length + ' linha(s) sem média, erro-padrão ou número de anos de cães.');
+  linhas.sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+  return linhas;
+}
+function aplicarBase(texto, origem, nomeArquivo) {
+  try {
+    const linhas = montarBase(texto);
+    E.linhas = linhas; E.porCod = new Map(linhas.map(o => [o.cod7, o])); E.origemBase = origem; E.nomeArquivo = nomeArquivo || '';
+    const aviso = linhas.length === 853 ? '' : ' (esperados 853)';
+    $('estado-base').classList.remove('erro');
+    $('estado-base').textContent = 'Base carregada: ' + fmt(linhas.length) + ' municípios' + aviso + ', ' + origem + '.';
+    $('versao-base').textContent = origem === 'arquivo escolhido' ? 'Arquivo carregado: ' + nomeArquivo + ' (versão declarada pelo arquivo não verificável)' : VERSAO_BASE;
+    $('busca').disabled = false;
+    $('conferir-todos').disabled = false;
+    $('texto-vazio').innerHTML = '<strong>Selecione um município</strong> no campo acima para ver as estimativas, as premissas e a minuta de parecer.';
+    executarTestes();
+    if (E.atual) { const m = E.porCod.get(E.atual.cod7); if (m) selecionar(m); else limparSelecao(); }
+  } catch (err) {
+    $('estado-base').classList.add('erro');
+    $('estado-base').textContent = 'Não foi possível ler a base: ' + err.message + ' Escolha o arquivo ' + NOME_ARQUIVO_BASE + '.';
+  }
+}
+function carregarInicial() {
+  const emb = $('base-embutida').textContent.trim();
+  if (emb && !emb.startsWith('%%')) { aplicarBase(emb, 'embutida neste arquivo'); return; }
+  if (location.protocol.startsWith('http')) {
+    fetch(NOME_ARQUIVO_META, { cache: 'no-store' })
+      .then(r => (r.ok ? r.json() : null))
+      .then(m => { if (m) { aplicarMetadados(m); iniciarPremissas(); renderRessalvas(); renderDoc(); } })
+      .catch(() => {})
+      .finally(() => fetch(NOME_ARQUIVO_BASE, { cache: 'no-store' })
+        .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+        .then(t => aplicarBase(t, 'lida de ' + NOME_ARQUIVO_BASE))
+        .catch(() => { $('estado-base').textContent = 'Base não encontrada no servidor. Use “Carregar base de dados”.'; }));
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Motor de cálculo (Monte Carlo)                                       */
+/* ------------------------------------------------------------------ */
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function geradorNormal(rand) {
+  let reserva = null;
+  return function () {
+    if (reserva !== null) { const z = reserva; reserva = null; return z; }
+    let u1 = 0; while (u1 === 0) u1 = rand();
+    const u2 = rand(), r = Math.sqrt(-2 * Math.log(u1)), a = 2 * Math.PI * u2;
+    reserva = r * Math.sin(a);
+    return r * Math.cos(a);
+  };
+}
+function percentil(ord, q) {          // interpolação linear, como numpy.percentile
+  const h = q * (ord.length - 1), i = Math.floor(h), f = h - i;
+  return i + 1 < ord.length ? ord[i] + f * (ord[i + 1] - ord[i]) : ord[i];
+}
+function resumo(arr, comErro = false) {
+  const ord = Float64Array.from(arr).sort();
+  const r = { med: percentil(ord, 0.5), p025: percentil(ord, 0.025), p975: percentil(ord, 0.975) };
+  if (comErro) {
+    /* erro-padrão de Monte Carlo do percentil: √(p(1−p)/n) dividido pela densidade, estimada pela
+       diferença entre percentis vizinhos (função de esparsidade) */
+    const n = ord.length, ep = (q, h) => Math.sqrt(q * (1 - q) / n) * (percentil(ord, q + h) - percentil(ord, q - h)) / (2 * h);
+    r.ep = { med: ep(0.5, 0.01), p025: ep(0.025, 0.005), p975: ep(0.975, 0.005) };
+  }
+  return r;
+}
+function simular(m, p, n = N_SORTEIOS, guardar = false, comErro = false) {
+  const rand = mulberry32(SEMENTE), normal = geradorNormal(rand);
+  const tStudent = gl => { const z = normal(); let q = 0; for (let k = 0; k < gl; k++) { const x = normal(); q += x * x; } return z / Math.sqrt(q / gl); };
+  const limita = c => Math.min(COB_MAX, Math.max(COB_MIN, c));
+  const Nc = new Float64Array(n), Ng = new Float64Array(n);
+  const glc = Math.max(m.caes_n_anos - 1, 1);
+  for (let i = 0; i < n; i++) Nc[i] = Math.max(1, m.caes_vac_media + tStudent(glc) * m.caes_vac_se);
+  for (let i = 0; i < n; i++) Nc[i] /= limita(p.cobC + normal() * EP_COB.c);
+  const apoio = m.gatos_origem !== 'dado_municipal';
+  if (!apoio) {
+    const glg = Math.max(m.gatos_n_anos - 1, 1);
+    for (let i = 0; i < n; i++) Ng[i] = Math.max(1, m.gatos_vac_media + tStudent(glg) * m.gatos_vac_se);
+    for (let i = 0; i < n; i++) Ng[i] /= limita(p.cobG + normal() * EP_COB.g);
+  } else {
+    const fa = razaoApoio(p);
+    for (let i = 0; i < n; i++) Ng[i] = Nc[i] * fa;
+  }
+  /* unidades fixas de castração equivalentes: cenário anual de esforço ÷ (cirurgias por dia × dias de funcionamento no ano) */
+  const T = new Float64Array(n), M = new Float64Array(n), U = new Float64Array(n), cap = p.cap * p.uteis;
+  for (let i = 0; i < n; i++) { T[i] = Nc[i] + Ng[i]; M[i] = T[i] * p.taxa; U[i] = M[i] / cap; }
+  const r = { caes: resumo(Nc, comErro), gatos: resumo(Ng, comErro), total: resumo(T, comErro), meta: resumo(M, comErro), unid: resumo(U, comErro), apoio, razaoApoio: apoio ? razaoApoio(p) : null, n };
+  if (guardar) r.sorteios = { Nc, Ng };
+  return r;
+}
+/* Erro-padrão de Monte Carlo de um percentil da população estimada, pela densidade da razão
+   vacinados ÷ cobertura: t de Student para os vacinados e quadratura de Gauss–Hermite (5 pontos)
+   para a cobertura. Usado apenas na conferência. */
+function lnGama(z) {
+  const c = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+  if (z < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * z)) - lnGama(1 - z);
+  z -= 1; let x = c[0]; for (let i = 1; i < 9; i++) x += c[i] / (z + i);
+  const t = z + 7.5; return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x);
+}
+const densT = (t, gl) => Math.exp(lnGama((gl + 1) / 2) - lnGama(gl / 2) - 0.5 * Math.log(gl * Math.PI) - (gl + 1) / 2 * Math.log(1 + t * t / gl));
+const HERMITE = [[0, 8 / 15], [1.3556261799742657, 0.2220759220056126], [-1.3556261799742657, 0.2220759220056126], [2.8569700138728056, 0.011257411327720691], [-2.8569700138728056, 0.011257411327720691]];
+function epPercentil(m, esp, p, valor, prem = PADRAO) {
+  let fator = 1;
+  if (esp === 'gatos' && m.gatos_origem !== 'dado_municipal') { fator = razaoApoio(prem); valor /= fator; esp = 'caes'; }
+  const [mu, se, n, cob, ep] = esp === 'caes'
+    ? [m.caes_vac_media, m.caes_vac_se, m.caes_n_anos, prem.cobC, EP_COB.c]
+    : [m.gatos_vac_media, m.gatos_vac_se, m.gatos_n_anos, prem.cobG, EP_COB.g];
+  const gl = Math.max(n - 1, 1); let f = 0;
+  for (const [x, w] of HERMITE) {
+    const c = Math.min(COB_MAX, Math.max(COB_MIN, cob + ep * x)), v = valor * c;
+    if (v > 1 && se > 0) f += w * c * densT((v - mu) / se, gl) / se;
+  }
+  return f > 0 ? fator * Math.sqrt(p * (1 - p) / N_SORTEIOS) / f : Infinity;
+}
+function porteDe(pop) {
+  if (!(pop > 0)) return null;
+  return PORTES.find(x => pop <= x.max);
+}
+
+/* ------------------------------------------------------------------ */
+/* Seleção do município (caixa de busca acessível)                      */
+/* ------------------------------------------------------------------ */
+let opcoes = [], ativo = -1;
+function filtrar(txt) {
+  const q = semAcento(txt.trim());
+  const lista = q ? E.linhas.filter(o => o.busca.includes(q)) : E.linhas;
+  return lista.slice(0, 60);
+}
+function abrirLista(txt) {
+  opcoes = filtrar(txt); ativo = opcoes.length ? 0 : -1;
+  const ul = $('lista-mun');
+  ul.innerHTML = opcoes.length
+    ? opcoes.map((o, i) => `<li role="option" id="op-${i}" aria-selected="${i === ativo}" data-i="${i}">${esc(o.nome)}<span class="cod">${esc(o.cod7)}</span></li>`).join('')
+    : '<li class="sem-resultado" role="option" aria-disabled="true" aria-selected="false">Nenhum município encontrado. Confira a grafia ou digite o código do IBGE.</li>';
+  ul.hidden = false;
+  $('busca').setAttribute('aria-expanded', 'true');
+  $('busca').setAttribute('aria-activedescendant', ativo >= 0 ? 'op-0' : '');
+}
+function fecharLista() {
+  $('lista-mun').hidden = true;
+  $('busca').setAttribute('aria-expanded', 'false');
+  $('busca').removeAttribute('aria-activedescendant');
+}
+function moverAtivo(d) {
+  if (!opcoes.length) return;
+  ativo = (ativo + d + opcoes.length) % opcoes.length;
+  [...$('lista-mun').children].forEach((li, i) => li.setAttribute('aria-selected', String(i === ativo)));
+  const li = $('op-' + ativo); li.scrollIntoView({ block: 'nearest' });
+  $('busca').setAttribute('aria-activedescendant', 'op-' + ativo);
+}
+function iniciarBusca() {
+  const inp = $('busca');
+  inp.addEventListener('input', () => abrirLista(inp.value));
+  inp.addEventListener('focus', () => { if (!inp.disabled) abrirLista(E.atual && inp.value === E.atual.nome ? '' : inp.value); });
+  inp.addEventListener('keydown', ev => {
+    if (ev.key === 'ArrowDown') { ev.preventDefault(); if ($('lista-mun').hidden) abrirLista(inp.value); else moverAtivo(1); }
+    else if (ev.key === 'ArrowUp') { ev.preventDefault(); moverAtivo(-1); }
+    else if (ev.key === 'Enter') { if (!$('lista-mun').hidden && ativo >= 0) { ev.preventDefault(); selecionar(opcoes[ativo]); } }
+    else if (ev.key === 'Escape') { fecharLista(); if (E.atual) inp.value = E.atual.nome; }
+  });
+  $('lista-mun').addEventListener('mousedown', ev => {
+    const li = ev.target.closest('li[data-i]'); if (!li) return;
+    ev.preventDefault(); selecionar(opcoes[Number(li.dataset.i)]);
+  });
+  inp.addEventListener('blur', () => setTimeout(() => { fecharLista(); if (E.atual) inp.value = E.atual.nome; }, 120));
+}
+function selecionar(m) {
+  E.atual = m; $('busca').value = m.nome; fecharLista();
+  $('vazio').hidden = true; $('consulta').hidden = false; $('imprimir').disabled = false;
+  recalcular();
+  $('anuncio').textContent = 'Resultados de ' + m.nome + ' atualizados.';
+}
+function limparSelecao() {
+  E.atual = null; E.res = null; $('consulta').hidden = true; $('vazio').hidden = false; $('imprimir').disabled = true;
+  renderRessalvas(); renderDoc();
+}
+
+/* ------------------------------------------------------------------ */
+/* Premissas                                                            */
+/* ------------------------------------------------------------------ */
+function iniciarPremissas() {
+  $('lista-premissas').innerHTML = PREMISSAS.map(p => `
+    <div class="premissa">
+      <label for="n-${p.id}">${p.rotulo}</label>
+      <div class="controle">
+        <input type="range" id="r-${p.id}" min="${p.min}" max="${p.max}" step="${p.passo}" value="${PADRAO[p.id]}" aria-label="${p.rotulo}, controle deslizante">
+        <input type="number" id="n-${p.id}" min="${p.min}" max="${p.max}" step="${p.passo}" value="${PADRAO[p.id]}">
+      </div>
+      <p class="origem">Padrão ${fmt(PADRAO[p.id], p.casasPadrao ?? p.casas)}. Fonte: ${p.fonte}.</p>
+    </div>`).join('');
+  let espera = null;
+  const agenda = () => { clearTimeout(espera); espera = setTimeout(recalcular, 90); };
+  for (const p of PREMISSAS) {
+    const r = $('r-' + p.id), n = $('n-' + p.id);
+    r.addEventListener('input', () => { n.value = r.value; E.prem[p.id] = Number(r.value); agenda(); });
+    n.addEventListener('input', () => {
+      const v = Number(n.value);
+      if (n.value !== '' && isFinite(v) && v >= p.min && v <= p.max) { r.value = v; E.prem[p.id] = v; agenda(); }
+    });
+    n.addEventListener('change', () => {
+      let v = Number(n.value);
+      if (!isFinite(v)) v = PADRAO[p.id];
+      v = Math.min(p.max, Math.max(p.min, v));
+      n.value = v; r.value = v; E.prem[p.id] = v; agenda();
+    });
+  }
+}
+function restaurarPremissas() {
+  E.prem = { ...PADRAO };
+  for (const p of PREMISSAS) { $('r-' + p.id).value = PADRAO[p.id]; $('n-' + p.id).value = PADRAO[p.id]; }
+  recalcular();
+}
+const premissasAlteradas = () => PREMISSAS.filter(p => Math.abs(E.prem[p.id] - PADRAO[p.id]) > 1e-9);
+
+/* ------------------------------------------------------------------ */
+/* Cálculo e apresentação                                               */
+/* ------------------------------------------------------------------ */
+function recalcular() {
+  const alt = premissasAlteradas();
+  const est = $('estado-premissas');
+  est.classList.toggle('alteradas', alt.length > 0);
+  est.textContent = alt.length
+    ? 'Premissas alteradas (' + alt.map(p => p.rotulo.toLowerCase()).join(', ') + '): os resultados diferem dos gravados na base de consulta.'
+    : 'Premissas padrão.';
+  if (!E.atual) { renderRessalvas(); renderDoc(); return; }
+  E.res = simular(E.atual, E.prem);
+  renderConsulta(); renderRessalvas(); renderDoc();
+}
+function regua(r, max, rotulo, unidade, casas) {
+  const L = x => Math.max(0, Math.min(100, 100 * x / max));
+  const titulo = `${rotulo}: mediana ${fmt(r.med, casas)} ${unidade}; intervalo de 95% (simulação) de ${fmt(r.p025, casas)} a ${fmt(r.p975, casas)}`;
+  return `<div class="regua" role="img" aria-label="${esc(titulo)}" title="${esc(titulo)}">
+      <span class="trilho"></span>
+      <span class="faixa" style="left:${L(r.p025)}%;width:${Math.max(0.6, L(r.p975) - L(r.p025))}%"></span>
+      <span class="mediana" style="left:${L(r.med)}%"></span>
+    </div>`;
+}
+function linhaEst({ rotulo, unidade, r, max, casas = 0, selo = '', escala = '', marcaInstavel = false }) {
+  const inst = marcaInstavel && instavel(r)
+    ? '<span class="instavel" title="O intervalo de 95% é mais largo que a própria mediana; o percentil de 2,5% varia entre simulações e não deve servir de limiar de decisão.">Extremo inferior instável; não use como limiar</span>' : '';
+  return `<div class="linha-est">
+      <div class="rotulo-est">${rotulo}<span class="unid">${unidade}</span>${selo}</div>
+      <div class="valor-est">${fmt(r.med, casas)}</div>
+      ${regua(r, max, rotulo, unidade, casas)}
+      <div class="faixa-est"><b>intervalo de 95% (simulação)</b>${fmt(r.p025, casas)} a ${fmt(r.p975, casas)}${inst}</div>
+      ${escala}
+    </div>`;
+}
+function renderConsulta() {
+  const m = E.atual, r = E.res, p = E.prem, pop = m.pop_humana_2022;
+  $('nome-mun').textContent = m.nome;
+  $('id-cod').textContent = m.cod7;
+  $('id-pop').textContent = pop > 0 ? fmt(pop) + ' habitantes' : 'população não disponível na base';
+  $('id-origem').textContent = r.apoio ? `razão de apoio aplicada aos cães (${fmt(r.razaoApoio, 3)} gato por cão nas coberturas adotadas)` : 'registro municipal de gatos vacinados';
+
+  const maxPop = escalaRedonda(r.total.p975);
+  const selo = '<span class="selo">ESTIMATIVA CONDICIONADA À COBERTURA ADOTADA</span>' + (r.apoio ? ' <span class="selo">OBTIDA PELA RAZÃO DE APOIO APLICADA AOS CÃES</span>' : '');
+  $('ficha-pop').innerHTML =
+    linhaEst({ rotulo: 'Cães com tutor', unidade: 'animais', r: r.caes, max: maxPop, marcaInstavel: true }) +
+    linhaEst({ rotulo: 'Gatos com tutor', unidade: r.apoio ? 'animais, por razão de apoio' : 'animais', r: r.gatos, max: maxPop, selo, marcaInstavel: true }) +
+    linhaEst({ rotulo: 'População total', unidade: 'cães e gatos', r: r.total, max: maxPop, marcaInstavel: true });
+  $('eixo-pop').innerHTML = [0, 0.25, 0.5, 0.75, 1].map(f => `<span>${fmt(f * maxPop)}</span>`).join('');
+
+  const maxM = escalaRedonda(r.meta.p975), maxU = escalaRedonda(r.unid.p975);
+  const casasU = casasUnid(r.unid.med);
+  const esc1 = mx => `<div class="escala-propria" aria-hidden="true"><span>0</span><span>${fmt(mx, mx < 1 ? 2 : mx < 10 ? 1 : 0)}</span></div>`;
+  $('ficha-cen').innerHTML =
+    linhaEst({ rotulo: 'Cenário de esforço de esterilização', unidade: 'cirurgias por ano, ' + pctTaxa(p.taxa) + ' da população', r: r.meta, max: maxM, escala: esc1(maxM) }) +
+    linhaEst({ rotulo: 'Unidades fixas de castração equivalentes', unidade: `carga nominal; unidade de ${fmt(p.cap)} cirurgias por dia em ${fmt(p.uteis)} dias`, r: r.unid, max: maxU, casas: casasU, escala: esc1(maxU) });
+  $('nota-cenario').textContent = 'Cenário de esforço; não equivale ao quantitativo necessário à redução populacional, que a lei refere também aos animais sem tutor.';
+  $('nota-capacidade').textContent = `Carga cirúrgica nominal: o cenário anual de esforço dividido pela capacidade de uma unidade fixa de castração, de ${fmt(p.cap)} cirurgias por dia em ${fmt(p.uteis)} dias de funcionamento por ano (${fmt(p.cap * p.uteis)} cirurgias anuais), modelo sugerido pelo guia de manejo ético do Ministério Público mineiro (Minas Gerais, 2019). Não dimensiona estruturas nem vagas, pois as cirurgias podem ser realizadas também em clínicas particulares, unidades de vigilância e unidades móveis, e não expressa capacidade de acolhimento.`;
+  const al = ALERTAS[m.cod7] || [];
+  $('alertas').hidden = !al.length;
+  $('lista-alertas').innerHTML = al.map(a => `<li><strong>${esc(maiuscula(a.especie))}:</strong> ${esc(anosBH(a.texto, citaCampanhas(m.cod7)))}</li>`).join('');
+
+  const ind = [];
+  if (pop > 0) {
+    const cph = r.caes.med / pop, gph = r.gatos.med / pop;
+    ind.push(['Cães por habitante', fmt(cph, 2), 'um cão para cada ' + fmt(1 / cph, 1) + ' habitantes']);
+    ind.push(['Gatos por habitante', fmt(gph, 3), 'um gato para cada ' + fmt(1 / gph, 1) + ' habitantes']);
+    ind.push(['Cenário de esforço por mil habitantes', fmt(1000 * r.meta.med / pop, 1), 'cirurgias por ano']);
+    const pt = porteDe(pop);
+    const porte = m.porte_uvz || (pt ? pt.nome : '');
+    ind.push(['Porte de referência da unidade de vigilância', esc(porte), pt ? 'faixa de ' + pt.faixa : '']);
+  } else {
+    ind.push(['Cães por habitante', '–', 'população não disponível na base']);
+    ind.push(['Gatos por habitante', '–', 'população não disponível na base']);
+    ind.push(['Cenário de esforço por mil habitantes', '–', 'população não disponível na base']);
+    ind.push(['Porte de referência da unidade de vigilância', 'não classificado', 'população não disponível na base']);
+  }
+  $('indicadores').innerHTML = ind.map(([a, b, c]) => `<div><dt>${a}</dt><dd>${b}${c ? `<small>${c}</small>` : ''}</dd></div>`).join('');
+
+  $('tab-normas').innerHTML = tabelaNormas(m, r, 'tela');
+}
+function casasUnid(x) { return x < 10 ? 2 : 1; }
+/* As duas planilhas da Prefeitura de Belo Horizonte de 2026 recebem letra só quando ambas são citadas, pela ordem
+   cronológica de publicação adotada na lista de referências da dissertação: Censo animal (2026a, março) e Campanhas
+   de vacinação (2026b, julho); nas demais minutas, 2026 (ver textos._anos_bh). */
+function anosBH(texto, ambas) {
+  return String(texto).replaceAll('{BH_CENSO}', ambas ? '2026a' : '2026').replaceAll('{BH_CAMP}', ambas ? '2026b' : '2026');
+}
+/* Ordem da lista de referências da minuta: alfabética pela entrada; as duas planilhas de Belo Horizonte de 2026
+   seguem a ordem das letras de ano. */
+function chaveRef(r) {
+  const t = r.replace(/<[^>]+>/g, '');
+  return t.includes('{BH_CENSO}') ? 'BELO HORIZONTE 2026a' : t.includes('{BH_CAMP}') ? 'BELO HORIZONTE 2026b' : t;
+}
+const citaCampanhas = cod7 => (ALERTAS[cod7] || []).some(a => String(a.referencia || '').includes('{BH_CAMP}'));
+function referencias(pop) {
+  if (!(pop > 0)) return null;
+  const est = 0.135 * pop;
+  return { fedC: pop / 4, fedG: pop / 8, estC: est, estG: 0.10 * est };
+}
+function tabelaNormas(m, r, modo) {
+  const ref = referencias(m.pop_humana_2022);
+  const cab = '<thead><tr><th>Referência</th><th class="num">Cães</th><th class="num">Estimativa ÷ referência</th><th class="num">Gatos</th><th class="num">Estimativa ÷ referência</th></tr></thead>';
+  if (!ref) return cab + '<tbody><tr><td colspan="5">População não disponível na base; comparação não calculada.</td></tr></tbody>';
+  const lin = (nome, c, g) => `<tr><td>${nome}</td><td class="num">${fmt(c)}</td><td class="num">${pct(r.caes.med / c)}</td><td class="num">${fmt(g)}</td><td class="num">${pct(r.gatos.med / g)}</td></tr>`;
+  return cab + '<tbody>' +
+    `<tr><td>Estimativa (mediana)</td><td class="num">${fmt(r.caes.med)}</td><td class="num">–</td><td class="num">${fmt(r.gatos.med)}</td><td class="num">–</td></tr>` +
+    lin('Razão federal: um cão para quatro e um gato para oito habitantes', ref.fedC, ref.fedG) +
+    lin('Estimativa teórica estadual: 13,5% da população humana e 10% da canina teórica', ref.estC, ref.estG) +
+    '</tbody>';
+}
+function renderRessalvas() {
+  const itens = RESSALVAS.slice();
+  if (E.atual && E.res && E.res.apoio) itens.push(ressalvaApoio(E.res.razaoApoio));
+  $('lista-ressalvas').innerHTML = itens.map(t => `<li>${t}</li>`).join('');
+}
+
+/* ------------------------------------------------------------------ */
+/* Minuta de parecer                                                    */
+/* ------------------------------------------------------------------ */
+function iniciarMinuta() {
+  document.querySelectorAll('[data-campo]').forEach(el => {
+    E.campos[el.dataset.campo] = el.value;
+    el.addEventListener('input', () => { E.campos[el.dataset.campo] = el.value; renderDoc(); });
+  });
+  $('f-final').addEventListener('change', renderDoc);
+  $('imprimir').addEventListener('click', () => { renderDoc(); window.print(); });
+  $('botao-brasao').addEventListener('click', () => $('arquivo-brasao').click());
+  $('arquivo-brasao').addEventListener('change', ev => {
+    const f = ev.target.files[0]; if (!f) return;
+    if (!f.type.startsWith('image/')) { $('estado-brasao').textContent = 'O arquivo escolhido não é uma imagem.'; return; }
+    const leitor = new FileReader();
+    leitor.onload = () => { E.brasao = leitor.result; $('estado-brasao').textContent = 'Brasão carregado (mantido só nesta página).'; $('remover-brasao').hidden = false; renderDoc(); };
+    leitor.readAsDataURL(f);
+    ev.target.value = '';
+  });
+  $('remover-brasao').addEventListener('click', () => { E.brasao = null; $('remover-brasao').hidden = true; $('estado-brasao').textContent = 'Sem brasão (opcional).'; renderDoc(); });
+}
+const campo = (k, vazio = '____________________') => (E.campos[k] || '').trim() ? esc(E.campos[k].trim()) : vazio;
+function renderDoc() {
+  const final = $('f-final').checked;
+  /* marca de rascunho no topo de cada página impressa (caixa de margem da página) */
+  $('estilo-marca').textContent = final ? '' : '@page { @top-center { content: "MINUTA"; font: 600 9pt Arial, "Liberation Sans", sans-serif; letter-spacing: 0.3em; color: #777; } }';
+  const marca = final ? '' : '<div class="marca-tela" aria-hidden="true">MINUTA</div>';
+  const cab = ['cab1', 'cab2', 'cab3'].map(k => (E.campos[k] || '').trim()).filter(Boolean).map(t => `<p>${esc(t)}</p>`).join('');
+  const cabInst = (E.brasao || cab) ? `<div class="cab-inst">${E.brasao ? `<img src="${E.brasao}" alt="Brasão">` : ''}<div>${cab}</div></div>` : '';
+  if (!E.atual || !E.res) {
+    $('doc').innerHTML = marca + cabInst + '<p class="vazio-doc">Selecione um município para compor a minuta.</p>';
+    return;
+  }
+  const m = E.atual, r = E.res, p = E.prem, pop = m.pop_humana_2022, temPop = pop > 0;
+  const t = META.textos;
+  const pt = temPop ? porteDe(pop) : null;
+  const porte = temPop ? (m.porte_uvz || (pt ? pt.nome : '')) : '';
+  const alt = premissasAlteradas();
+  const autos = (E.campos.autos || '').trim();
+  const fund = (E.campos.fund || '').trim() || '[FUNDAMENTAÇÃO NORMATIVA A INSERIR PELO ANALISTA]';
+  const linhaRes = (nome, x, casas = 0, marcar = false) => `<tr><td>${nome}</td><td class="num">${fmt(x.med, casas)}</td><td class="num">${fmt(x.p025, casas)} a ${fmt(x.p975, casas)}${marcar && instavel(x) ? ' †' : ''}</td></tr>`;
+  const algumInstavel = [r.caes, r.gatos, r.total].some(instavel);
+  const alertas = ALERTAS[m.cod7] || [];
+  const ressalvas = RESSALVAS.slice(); if (r.apoio) ressalvas.push(ressalvaApoio(r.razaoApoio));
+  for (const a of alertas) ressalvas.push(`Alerta de registro (${esc(a.especie)}): ${esc(a.texto)}`);
+  const refsMinuta = REFERENCIAS.concat(alertas.filter(a => a.referencia && !REFERENCIAS.includes(a.referencia)).map(a => a.referencia))
+    .sort((a, b) => chaveRef(a).localeCompare(chaveRef(b), 'pt-BR'));
+  const metodoGatos = r.apoio
+    ? `Como não há registro municipal de gatos vacinados, a estimativa felina foi obtida, em cada simulação, pela aplicação à estimativa canina da razão de apoio de ${fmt(r.razaoApoio, 3)} gato por cão, isto é, a mediana estadual das razões entre gatos e cães vacinados (${fmt(r.razaoApoio * p.cobG / p.cobC, 4)}) multiplicada pelo quociente entre as coberturas canina e felina adotadas (${fmt(p.cobC, 3)} ÷ ${fmt(p.cobG, 3)}).`
+    : `Para os gatos, procedeu-se da mesma forma, com a média de gatos vacinados e a cobertura felina de referência (${fmt(p.cobG, 3)}).`;
+  const premTxt = alt.length
+    ? `<p>As premissas diferem das padronizadas: ${alt.map(x => `${x.rotulo.toLowerCase()} de ${fmt(E.prem[x.id], x.casas)} (padrão ${fmt(PADRAO[x.id], x.casas)})`).join('; ')}. Os resultados diferem, por isso, dos gravados na base de consulta.</p>`
+    : '<p>Foram empregadas as premissas padronizadas da ferramenta.</p>';
+  const ref = referencias(pop);
+  const html = `${marca}${cabInst}
+    <p class="titulo-doc">PARECER TÉCNICO</p>
+    <p class="assunto">Estimativa populacional de cães e gatos com tutor e parâmetros de planejamento do manejo populacional – ${esc(m.nome)}/MG</p>
+    <table class="id-tab"><tbody>
+      <tr><td>Autos</td><td>${campo('autos')}</td></tr>
+      <tr><td>Unidade</td><td>${campo('unidade')}</td></tr>
+      <tr><td>Comarca</td><td>${campo('comarca')}</td></tr>
+      <tr><td>Solicitante</td><td>${campo('solicitante')}</td></tr>
+      <tr><td>Data</td><td>${campo('data')}</td></tr>
+    </tbody></table>
+
+    <h4>1 Objeto</h4>
+    <p>Estimativa da população de cães e gatos com tutor do município de ${esc(m.nome)}/MG (código do IBGE ${esc(m.cod7)}), com cenário de esforço de esterilização e parâmetros de planejamento do manejo populacional, para subsidiar a análise técnica${autos ? ' nos autos ' + esc(autos) : ''}.</p>
+
+    <h4>2 Fundamentação normativa</h4>
+    <p class="marcador">${esc(fund)}</p>
+
+    <h4>3 Dados e fontes</h4>
+    <p>Os cães vacinados por município provêm do Ministério da Saúde, em resposta a pedido de acesso à informação (${esc(t.citacao_caes)}); os gatos vacinados e a população residente, das planilhas de resultado da campanha de vacinação antirrábica da Secretaria de Estado de Saúde de Minas Gerais, ${esc(META.anos.periodo_texto)} (${esc(t.citacao_gatos)}). A cobertura de referência provém da ${esc(t.cobertura_origem)} (${esc(t.citacao_cobertura)}), e o porte de referência da unidade de vigilância segue o manual federal (${esc(t.citacao_porte)}). Utilizou-se a ${esc(VERSAO_BASE_TEXTO)}${E.origemBase === 'arquivo escolhido' ? ' (arquivo ' + esc(E.nomeArquivo) + ')' : ''}, ${esc(t.correcao_minuta)}. Os cálculos foram feitos com a ferramenta de estimativa populacional de cães e gatos com tutor, versão ${esc(META.ferramenta.versao)}.</p>
+
+    <h4>4 Método</h4>
+    <p>A população de cães com tutor foi estimada pela divisão da média anual de cães vacinados nas campanhas ${esc(META.anos.referencia_texto)} pela ${esc(t.cobertura_descricao)}, adotada como cobertura de referência (${fmt(p.cobC, 3)}). ${fraseAtipicos()}${metodoGatos}</p>
+    <p>Como a média das campanhas e a cobertura de referência têm incerteza, o cálculo foi repetido ${fmt(N_SORTEIOS)} vezes com valores sorteados dentro de suas margens. Cada resultado é apresentado pela mediana e pelo intervalo de 95% (simulação), que reúne 95% dos valores simulados e não incorpora o erro estrutural da hipótese de cobertura. O cenário de esforço de esterilização corresponde a ${pctTaxa(p.taxa)} da população total estimada, e as unidades fixas de castração equivalentes, à divisão desse cenário pela capacidade de uma unidade fixa, de ${fmt(p.cap)} cirurgias por dia em ${fmt(p.uteis)} dias de funcionamento por ano (${esc(t.citacao_capacidade || 'Minas Gerais, 2019')}).</p>
+    ${premTxt}
+
+    <h4>5 Resultados</h4>
+    <p>As estimativas referem-se ao período de referência das campanhas ${esc(META.anos.referencia_texto)}: representam a média desse período e não constituem projeção para o ano corrente.</p>
+    <table><thead><tr><th>Grandeza</th><th class="num">Mediana</th><th class="num">Intervalo de 95% (simulação)</th></tr></thead><tbody>
+      ${linhaRes('Cães com tutor', r.caes, 0, true)}
+      ${linhaRes('Gatos com tutor (estimativa condicionada à cobertura adotada' + (r.apoio ? '; obtida pela razão de apoio aplicada aos cães' : '') + ')', r.gatos, 0, true)}
+      ${linhaRes('População total de cães e gatos', r.total, 0, true)}
+    </tbody></table>
+    ${algumInstavel ? '<p class="nota-tab">† Extremo inferior instável: o intervalo de 95% é mais largo que a própria mediana, e o percentil de 2,5% varia entre simulações; não deve ser usado como limiar de decisão.</p>' : ''}
+    ${temPop
+      ? `<p>Para a população residente de ${fmt(pop)} habitantes (${esc(META.base.ano_populacao_texto)}), as estimativas correspondem a ${fmt(r.caes.med / pop, 2)} cão por habitante, ou um cão para cada ${fmt(pop / r.caes.med, 1)} habitantes, e a ${fmt(r.gatos.med / pop, 3)} gato por habitante, ou um gato para cada ${fmt(pop / r.gatos.med, 1)} habitantes. Pelo critério populacional do manual federal, o porte de referência da unidade de vigilância de zoonoses é ${esc(porte)}${pt ? ', faixa de ' + pt.faixa : ''} (Brasil, 2017); o porte não indica quantidade de estruturas, profissionais ou capacidade de acolhimento.</p>`
+      : '<p>A população residente do município não está disponível na base de consulta; por isso, não foram calculados os indicadores por habitante nem o porte de referência da unidade de vigilância.</p>'}
+
+    <h4>6 Cenários e indicadores</h4>
+    <table><thead><tr><th>Grandeza</th><th class="num">Mediana</th><th class="num">Intervalo de 95% (simulação)</th></tr></thead><tbody>
+      ${linhaRes('Cenário de esforço de esterilização por ano (' + pctTaxa(p.taxa) + ' da população total)', r.meta)}
+      ${linhaRes('Unidades fixas de castração equivalentes (carga nominal)', r.unid, casasUnid(r.unid.med))}
+    </tbody></table>
+    <p>O cenário de esforço de esterilização não equivale ao quantitativo necessário à redução populacional, que a lei refere também aos animais sem tutor.${temPop ? ' Corresponde a ' + fmt(1000 * r.meta.med / pop, 1) + ' cirurgias por mil habitantes ao ano.' : ''} As unidades fixas de castração equivalentes expressam carga cirúrgica nominal, calculada com ${fmt(p.cap)} cirurgias por dia em ${fmt(p.uteis)} dias de funcionamento por ano; não dimensionam estruturas nem vagas, pois as cirurgias podem ser realizadas também em clínicas particulares, unidades de vigilância e unidades móveis, e não expressam capacidade de acolhimento.</p>
+
+    <h4>7 Comparação com referências normativas</h4>
+    ${ref
+      ? `<table><thead><tr><th>Referência</th><th class="num">Cães</th><th class="num">Estimativa ÷ referência</th><th class="num">Gatos</th><th class="num">Estimativa ÷ referência</th></tr></thead><tbody>
+          <tr><td>Razão federal: um cão para quatro e um gato para oito habitantes</td><td class="num">${fmt(ref.fedC)}</td><td class="num">${pct(r.caes.med / ref.fedC)}</td><td class="num">${fmt(ref.fedG)}</td><td class="num">${pct(r.gatos.med / ref.fedG)}</td></tr>
+          <tr><td>Estimativa teórica estadual: 13,5% da população humana e 10% da canina teórica</td><td class="num">${fmt(ref.estC)}</td><td class="num">${pct(r.caes.med / ref.estC)}</td><td class="num">${fmt(ref.estG)}</td><td class="num">${pct(r.gatos.med / ref.estG)}</td></tr>
+        </tbody></table>
+        <p>As referências são convenções administrativas, apresentadas para comparação, e não como validação.</p>`
+      : '<p>Sem população residente na base, a comparação com as referências normativas não foi calculada.</p>'}
+
+    <h4>8 Ressalvas</h4>
+    <ul>${ressalvas.map(t => `<li>${t.replace(/<\/?strong>/g, '')}</li>`).join('')}</ul>
+    ${META.confrontos ? `<p>${esc(t.confrontos_citacoes)}</p>` : ''}
+
+    <h4>9 Referências</h4>
+    ${refsMinuta.map(t => `<p class="ref">${t}</p>`).join('')}
+
+    <div class="fecho">
+      <h4>10 Fecho</h4>
+      <p>Sem mais para o momento, submete-se o presente parecer técnico à consideração.</p>
+      <div class="assinatura">
+        <p>${campo('local')}</p>
+        <div class="linha-assin"></div>
+        <p><strong>${campo('nome')}</strong></p>
+        <p>${campo('cargo')}</p>
+        <p>${campo('registro')}</p>
+      </div>
+    </div>`;
+  $('doc').innerHTML = anosBH(html, citaCampanhas(m.cod7));
+}
+
+/* ------------------------------------------------------------------ */
+/* Conferência                                                          */
+/* ------------------------------------------------------------------ */
+function dentro(obtido, esperado, tol, arred = TOL.arredondamento) {
+  return Math.abs(obtido - esperado) <= tol * Math.abs(esperado) + arred;
+}
+/* A base foi gravada com 10.000 sorteios de outro gerador; a diferença entre duas execuções
+   independentes tem erro-padrão √2 vezes o de cada uma. Fora da tolerância nominal, a diferença é
+   aceita como erro de simulação se não exceder três desses erros-padrão. */
+function situacao(obtido, esperado, tol, ep, k = 3, arred = TOL.arredondamento) {
+  if (dentro(obtido, esperado, tol, arred)) return 'ok';
+  if (ep === Infinity || (isFinite(ep) && Math.abs(obtido - esperado) <= k * Math.SQRT2 * ep + arred)) return 'simulacao';   // Infinity: percentil no piso de um animal vacinado
+  return 'falha';
+}
+const PIOR = { ok: 0, simulacao: 1, falha: 2 };
+const ROTULO_SITUACAO = { ok: '✓ Dentro da tolerância', simulacao: '≈ Fora da tolerância nominal, dentro do erro de simulação', falha: '✗ Fora da tolerância' };
+function desvio(obtido, esperado) { return (obtido - esperado) / esperado; }
+function executarTestes() {
+  const linhas = [];
+  const add = (teste, esperado, obtido, sit, detalhe = '') => {
+    if (typeof sit === 'boolean') sit = sit ? 'ok' : 'falha';
+    linhas.push({ teste, esperado, obtido, sit, ok: sit !== 'falha', detalhe });
+  };
+  const faixaTxt = (a, b, c) => `${fmt(a)} [${fmt(b)} – ${fmt(c)}]`;
+  const confere = (cod7, esp, nome) => {
+    const m = E.porCod.get(cod7);
+    if (!m) { add(nome, 'município na base', 'ausente', 'falha'); return null; }
+    const r = simular(m, PADRAO);
+    const x = esp === 'caes' ? r.caes : r.gatos, k = esp === 'caes' ? 'pop_caes' : 'pop_gatos';
+    x.ep = { med: epPercentil(m, esp, 0.5, (x.med + m[k + '_med']) / 2), p025: epPercentil(m, esp, 0.025, (x.p025 + m[k + '_p025']) / 2), p975: epPercentil(m, esp, 0.975, (x.p975 + m[k + '_p975']) / 2) };
+    const s = [situacao(x.med, m[k + '_med'], TOL.mediana, x.ep.med), situacao(x.p025, m[k + '_p025'], TOL.extremo, x.ep.p025), situacao(x.p975, m[k + '_p975'], TOL.extremo, x.ep.p975)];
+    const sit = s.reduce((a, b) => PIOR[b] > PIOR[a] ? b : a, 'ok');
+    let detalhe = '';
+    if (sit !== 'ok') {
+      const nomes = ['mediana', 'percentil 2,5', 'percentil 97,5'], q = ['med', 'p025', 'p975'];
+      detalhe = s.map((v, i) => v === 'ok' ? '' : `${nomes[i]}: diferença de ${fmt(100 * desvio(x[q[i]], m[k + '_' + q[i]]), 1)}%, erro de simulação esperado de até ±${fmt(100 * 3 * Math.SQRT2 * x.ep[q[i]] / m[k + '_' + q[i]], 1)}%`).filter(Boolean).join('; ');
+    }
+    add(nome, faixaTxt(m[k + '_med'], m[k + '_p025'], m[k + '_p975']), faixaTxt(x.med, x.p025, x.p975), sit, detalhe);
+    return { m, r };
+  };
+  confere('3137601', 'caes', 'Lagoa Santa, cães');
+  confere('3137601', 'gatos', 'Lagoa Santa, gatos');
+  const bh = confere('3106200', 'caes', 'Belo Horizonte, cães');
+  if (bh) { const pt = porteDe(bh.m.pop_humana_2022); add('Belo Horizonte, porte', 'UVZ 3', bh.m.porte_uvz + (pt ? ' (recalculado: ' + pt.nome + ')' : ''), bh.m.porte_uvz === 'UVZ 3' && pt && pt.nome === 'UVZ 3'); }
+  const ab = confere('3100104', 'caes', 'Abadia dos Dourados, cães');
+  if (ab) { const pt = porteDe(ab.m.pop_humana_2022); add('Abadia dos Dourados, porte', 'Canil 1', ab.m.porte_uvz + (pt ? ' (recalculado: ' + pt.nome + ')' : ''), ab.m.porte_uvz === 'Canil 1' && pt && pt.nome === 'Canil 1'); }
+  const apoio = E.linhas.filter(o => o.gatos_origem !== 'dado_municipal');
+  if (apoio.length) {
+    let total = 0, iguais = 0;
+    for (const m of apoio) {
+      const r = simular(m, PADRAO, N_SORTEIOS, true);
+      const fa = razaoApoio(PADRAO);
+      for (let i = 0; i < r.n; i++) { total++; if (r.sorteios.Ng[i] === r.sorteios.Nc[i] * fa) iguais++; }
+    }
+    add(`Razão de apoio (${apoio.map(o => o.nome).join(', ')}): gatos = cães × ${fmt(razaoApoio(PADRAO), 4)} em cada sorteio, nas coberturas padrão`, fmt(total) + ' de ' + fmt(total), fmt(iguais) + ' de ' + fmt(total), iguais === total);
+  } else add('Razão de apoio (recurso de reserva para município sem registro felino)', 'nenhum município', 'nenhum município', true);
+  const semPop = E.linhas.filter(o => !(o.pop_humana_2022 > 0)), semPorte = semPop.filter(o => !o.porte_uvz).length;
+  add('Municípios sem população: porte não classificado', semPop.length ? fmt(semPop.length) + ' sem população' : 'nenhum sem população',
+    semPop.length ? fmt(semPorte) + ' de ' + fmt(semPop.length) + ' sem porte' : 'nenhum sem população', semPorte === semPop.length);
+  $('tab-testes').innerHTML = '<thead><tr><th>Teste</th><th>Esperado (base)</th><th>Obtido</th><th>Situação</th></tr></thead><tbody>' +
+    linhas.map(l => `<tr><td>${l.teste}</td><td class="num">${l.esperado}</td><td class="num">${l.obtido}</td><td><span class="situacao ${l.sit}">${ROTULO_SITUACAO[l.sit]}</span>${l.detalhe ? `<br><small>${l.detalhe}</small>` : ''}</td></tr>`).join('') + '</tbody>';
+  const comPop = E.linhas.filter(o => o.pop_humana_2022 > 0);
+  const coincide = comPop.filter(o => porteDe(o.pop_humana_2022).nome === o.porte_uvz).length;
+  $('conf-porte').textContent = `Porte recalculado pela população: coincide com a base em ${fmt(coincide)} de ${fmt(comPop.length)} municípios com população.`;
+  E.testes = linhas;
+  return linhas;
+}
+const GRANDEZAS = [
+  ['caes', 'med', 'pop_caes_med', 'Cães, mediana', 'mediana'], ['caes', 'p025', 'pop_caes_p025', 'Cães, percentil 2,5', 'extremo'], ['caes', 'p975', 'pop_caes_p975', 'Cães, percentil 97,5', 'extremo'],
+  ['gatos', 'med', 'pop_gatos_med', 'Gatos, mediana', 'mediana'], ['gatos', 'p025', 'pop_gatos_p025', 'Gatos, percentil 2,5', 'extremo'], ['gatos', 'p975', 'pop_gatos_p975', 'Gatos, percentil 97,5', 'extremo'],
+  ['meta', 'med', 'meta_castr_ano_med', 'Cenário de 15%, mediana', 'mediana'], ['unid', 'med', 'unid_castracao_equiv_med', 'Unidades fixas equivalentes, mediana', 'mediana', TOL.arredondamentoUnid],
+];
+function conferirTodos(aoTerminar) {
+  const res = GRANDEZAS.map(g => ({ g, ok: 0, sim: 0, falha: 0, n: 0, desvios: [], fora: [] }));
+  let i = 0; const L = E.linhas; const t0 = performance.now();
+  $('conferir-todos').disabled = true;
+  const passo = () => {
+    const fim = Math.min(L.length, i + 25);
+    for (; i < fim; i++) {
+      const m = L[i], r = simular(m, PADRAO, N_SORTEIOS, false, true);
+      for (const x of res) {
+        const [grp, q, col, , tipo] = x.g; const esperado = m[col], obtido = r[grp][q];
+        if (!isFinite(esperado)) continue;
+        x.n++; const d = desvio(obtido, esperado); x.desvios.push(Math.abs(d));
+        const pq = { med: 0.5, p025: 0.025, p975: 0.975 }[q];
+        const ep = (grp === 'caes' || grp === 'gatos') ? epPercentil(m, grp, pq, (obtido + esperado) / 2) : r[grp].ep[q];
+        const sit = situacao(obtido, esperado, TOL[tipo], ep, 4.5, x.g[5] ?? TOL.arredondamento);
+        if (sit === 'ok') x.ok++; else { if (sit === 'simulacao') x.sim++; else x.falha++; x.fora.push({ nome: m.nome, esperado, obtido, d, sit }); }
+      }
+    }
+    $('progresso-todos').textContent = `Conferidos ${fmt(i)} de ${fmt(L.length)} municípios…`;
+    if (i < L.length) { setTimeout(passo, 0); return; }
+    const seg = (performance.now() - t0) / 1000;
+    $('progresso-todos').textContent = `Conferência concluída: ${fmt(L.length)} municípios em ${fmt(seg, 1)} segundos.`;
+    $('tab-todos').innerHTML = '<thead><tr><th>Grandeza</th><th class="num">Dentro da tolerância</th><th class="num">Só dentro do erro de simulação</th><th class="num">Fora de ambos</th><th class="num">Desvio absoluto mediano</th><th class="num">Maior desvio</th><th>Maiores desvios fora da tolerância nominal</th></tr></thead><tbody>' +
+      res.map(x => {
+        const ds = x.desvios.slice().sort((a, b) => a - b), med = ds.length ? percentil(Float64Array.from(ds), 0.5) : NaN;
+        const fora = x.fora.sort((a, b) => Math.abs(b.d) - Math.abs(a.d)).slice(0, 5).map(f => `${esc(f.nome)} (${fmt(100 * f.d, 1)}%${f.sit === 'falha' ? ', fora de ambos' : ''})`).join('; ');
+        return `<tr><td>${x.g[3]}</td><td class="num">${fmt(x.ok)} de ${fmt(x.n)}</td><td class="num">${fmt(x.sim)}</td><td class="num">${fmt(x.falha)}</td><td class="num">${fmt(100 * med, 2)}%</td><td class="num">${fmt(100 * (ds[ds.length - 1] || 0), 2)}%</td><td>${fora || 'nenhum'}${x.fora.length > 5 ? ` e mais ${x.fora.length - 5}` : ''}</td></tr>`;
+      }).join('') + '</tbody>';
+    $('conferir-todos').disabled = false;
+    E.conferencia = res;
+    if (aoTerminar) aoTerminar(res);
+  };
+  setTimeout(passo, 0);
+}
+
+/* ------------------------------------------------------------------ */
+/* Inicialização                                                        */
+/* ------------------------------------------------------------------ */
+function iniciar() {
+  aplicarMetadados(JSON.parse($('metadados-embutidos').textContent));
+  iniciarBusca(); iniciarPremissas(); iniciarMinuta(); renderRessalvas(); renderDoc();
+  $('restaurar').addEventListener('click', restaurarPremissas);
+  $('botao-carregar').addEventListener('click', () => $('arquivo-base').click());
+  $('arquivo-base').addEventListener('change', ev => {
+    const f = ev.target.files[0]; if (!f) return;
+    const leitor = new FileReader();
+    leitor.onload = () => aplicarBase(String(leitor.result), 'arquivo escolhido', f.name);
+    leitor.onerror = () => { $('estado-base').classList.add('erro'); $('estado-base').textContent = 'Não foi possível ler o arquivo escolhido.'; };
+    leitor.readAsText(f, 'utf-8');
+    ev.target.value = '';
+  });
+  $('conferir-todos').addEventListener('click', () => conferirTodos());
+  carregarInicial();
+}
+window.motor = { simular, resumo, percentil, nomeProprio, montarBase, executarTestes, conferirTodos, porteDe, aplicarMetadados, instavel, get PADRAO() { return PADRAO; }, get META() { return META; }, get ALERTAS() { return ALERTAS; }, estado: E, selecionar: cod7 => selecionar(E.porCod.get(cod7)) };
+iniciar();
+</script>
+</body>
+</html>

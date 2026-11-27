@@ -1,0 +1,38 @@
+{
+ "municipios_federais": 853,
+ "municipios_estaduais_por_ano": {
+  "2018": 853,
+  "2019": 853,
+  "2020": 853,
+  "2021": 853,
+  "2022": 853,
+  "2023": 853,
+  "2024": 853,
+  "2025": 853
+ },
+ "ausentes_estadual": {
+  "2018": [],
+  "2019": [],
+  "2020": [],
+  "2021": [],
+  "2022": [],
+  "2023": [],
+  "2024": [],
+  "2025": []
+ },
+ "codigos_completados": [
+  [
+   "Coronel Murta",
+   3119500
+  ],
+  [
+   "Estrela do Indaíá",
+   3124708
+  ],
+  [
+   "Três Pontas",
+   3169406
+  ]
+ ],
+ "linhas_nao_reconhecidas": []
+}

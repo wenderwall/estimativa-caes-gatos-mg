@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Se usar esta ferramenta, cite-a como indicado abaixo."
+type: software
+title: "Estimativa populacional de cães e gatos com tutor – Minas Gerais"
+abstract: "Ferramenta de código aberto que estima, para os 853 municípios de Minas Gerais, as populações de cães e gatos com tutor a partir dos registros das campanhas de vacinação antirrábica, com incerteza propagada por simulação de Monte Carlo, cenários de esforço de esterilização e unidades fixas de castração equivalentes, porte de referência da unidade de vigilância de zoonoses, alertas de registro e minuta de parecer técnico."
+authors:
+  - family-names: "Ferreira"
+    given-names: "Wender Paulo Barbosa"
+    affiliation: "Programa de Pós-Graduação em Gestão de Serviços de Saúde, Escola de Enfermagem, Universidade Federal de Minas Gerais"
+version: "2.2.1"
+date-released: "2026-11-27"
+license: MIT
+repository-code: "https://github.com/wenderwall/estimativa-caes-gatos-mg"
+url: "https://wenderwall.github.io/estimativa-caes-gatos-mg/"
+keywords:
+  - "saúde única"
+  - "manejo populacional"
+  - "cães e gatos"
+  - "estimativa populacional"
+  - "Minas Gerais"

@@ -1,0 +1,8 @@
+{
+ "regra": "gatos = cães × razao_vacinados_gato_cao × (cobertura canina ÷ cobertura felina adotadas)",
+ "razao_vacinados_gato_cao": 0.17559805944348408,
+ "razao_apoio_padrao": 0.22308520181898794,
+ "cobertura_caes": 0.855,
+ "cobertura_gatos": 0.673,
+ "municipios": []
+}

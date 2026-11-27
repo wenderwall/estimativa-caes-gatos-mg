@@ -1,0 +1,335 @@
+{
+ "ferramenta": {
+  "nome": "Estimativa populacional de cães e gatos com tutor – Minas Gerais",
+  "versao": "2.2.1",
+  "licenca_codigo": "MIT",
+  "licenca_dados": "CC BY 4.0",
+  "licenca_situacao": "adotadas pelos titulares, UFMG e MPMG"
+ },
+ "base": {
+  "versao": "v8",
+  "data": "2026-11-26",
+  "rotulo": "Base de consulta v8 – 26 nov. 2026",
+  "rotulo_texto": "base de consulta v8, de 26 de novembro de 2026",
+  "arquivo": "base_consulta_v8.csv",
+  "rotulo_populacao": "População residente (referência 2022)",
+  "ano_populacao_texto": "referência 2022",
+  "n_municipios": 853
+ },
+ "motor": {
+  "sorteios": 10000,
+  "semente": 42,
+  "cobertura_caes": {
+   "valor": 0.855,
+   "ic95": [
+    0.842,
+    0.867
+   ]
+  },
+  "cobertura_gatos": {
+   "valor": 0.673,
+   "ic95": [
+    0.647,
+    0.698
+   ]
+  },
+  "truncamento_cobertura": [
+   0.4,
+   1.0
+  ],
+  "taxa_esterilizacao": 0.15,
+  "capacidade_diaria": 24,
+  "dias_uteis": 264
+ },
+ "anos": {
+  "referencia": [
+   2018,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "referencia_texto": "de 2018 e de 2021 a 2025",
+  "atipicos": [
+   2019,
+   2020
+  ],
+  "atipicos_texto": "de 2019 e de 2020",
+  "periodo_texto": "de 2018 a 2025"
+ },
+ "substituicoes_por_ano": {
+  "2018": 1,
+  "2022": 528
+ },
+ "confrontos": {
+  "detalhe": [
+   {
+    "municipio": "LAGOA SANTA",
+    "rotulo": "2017/2018",
+    "erro_caes": -0.04378364842869664,
+    "erro_gatos": -0.46449438202247184,
+    "razao_caes": 0.817515963440591,
+    "razao_gatos": 0.3609550561797753
+   },
+   {
+    "municipio": "LAGOA SANTA",
+    "rotulo": "2022",
+    "erro_caes": -0.17201864700780567,
+    "erro_gatos": -0.5241138292561158,
+    "razao_caes": 0.7078816131830009,
+    "razao_gatos": 0.32076884672990513
+   },
+   {
+    "municipio": "BELO HORIZONTE",
+    "rotulo": "2018",
+    "erro_caes": -0.2824684960095477,
+    "erro_gatos": -0.3917238356582057,
+    "razao_caes": 0.6134453191564047,
+    "razao_gatos": 0.40963964478999926
+   },
+   {
+    "municipio": "BELO HORIZONTE",
+    "rotulo": "média de 2018 e de 2021 a 2025",
+    "erro_caes": -0.34591441952468216,
+    "erro_gatos": -0.499942819096855,
+    "razao_caes": 0.5592029554644093,
+    "razao_gatos": 0.3367602710218149
+   }
+  ],
+  "municipios_texto": "Lagoa Santa e Belo Horizonte",
+  "caes": {
+   "todos_negativos": true,
+   "todos_positivos": false,
+   "min_abs": 4,
+   "max_abs": 35,
+   "min": -34.6,
+   "max": -4.4,
+   "razao_min": 56,
+   "razao_max": 82
+  },
+  "gatos": {
+   "todos_negativos": true,
+   "todos_positivos": false,
+   "min_abs": 39,
+   "max_abs": 52,
+   "min": -52.4,
+   "max": -39.2,
+   "razao_min": 32,
+   "razao_max": 41
+  }
+ },
+ "alertas": {
+  "3106200": [
+   {
+    "especie": "cães e gatos",
+    "origem": "fonte municipal",
+    "texto": "As séries de vacinados da Secretaria de Estado de Saúde e da Prefeitura divergem em 2021, 2022, 2024 e 2025; em 2022, a planilha estadual registra 160.397 cães e 31.205 gatos, e a série municipal, 192.337 e 42.305 (Belo Horizonte, {BH_CAMP}; Minas Gerais, 2025). Com a série municipal, a estimativa da capital aumentaria menos de 3%. Confira com a fonte local antes de uso decisório.",
+    "referencia": "BELO HORIZONTE. Secretaria Municipal de Saúde. <strong>Campanhas de vacinação raiva animal</strong>: Belo Horizonte, 1994 a 2024. Belo Horizonte: SMSA, {BH_CAMP}. Planilha eletrônica, com dados até 2025. Disponível em: https://prefeitura.pbh.gov.br/sites/default/files/estrutura-de-governo/saude/2026/23-07-26-smsa-raiva-bh-1994-2025.xlsx. Acesso em: 23 nov. 2026."
+   }
+  ],
+  "3113701": [
+   {
+    "especie": "cães",
+    "origem": "divergência entre as fontes",
+    "texto": "Em 2018, o número de cães vacinados da fonte federal (6.688) divergiu do da planilha estadual (4.633) sem mecanismo de erro identificado, e adotou-se o valor estadual pela regra geral; com o valor federal, a média canina dos anos de referência variaria +6,8%. Confira o registro com os órgãos gestores antes de uso decisório."
+   }
+  ],
+  "3126703": [
+   {
+    "especie": "cães",
+    "origem": "divergência entre as fontes",
+    "texto": "Em 2022, o número de cães vacinados da fonte federal (1.537) divergiu do da planilha estadual (10.215) sem mecanismo de erro identificado, e adotou-se o valor estadual pela regra geral; com o valor federal, a média canina dos anos de referência variaria −16,3%. Confira o registro com os órgãos gestores antes de uso decisório."
+   }
+  ],
+  "3126752": [
+   {
+    "especie": "cães",
+    "origem": "divergência entre as fontes",
+    "texto": "Em 2022, o número de cães vacinados da fonte federal (1.867) divergiu do da planilha estadual (1.641) sem mecanismo de erro identificado, e adotou-se o valor estadual pela regra geral; com o valor federal, a média canina dos anos de referência variaria +2,4%. Confira o registro com os órgãos gestores antes de uso decisório."
+   }
+  ],
+  "3127008": [
+   {
+    "especie": "cães",
+    "origem": "divergência entre as fontes",
+    "texto": "Em 2022, o número de cães vacinados da fonte federal (1.644) divergiu do da planilha estadual (2.463) sem mecanismo de erro identificado, e adotou-se o valor estadual pela regra geral; com o valor federal, a média canina dos anos de referência variaria −5,3%. Confira o registro com os órgãos gestores antes de uso decisório."
+   }
+  ],
+  "3132602": [
+   {
+    "especie": "cães",
+    "origem": "divergência entre as fontes",
+    "texto": "Em 2022, o número de cães vacinados da fonte federal (3.695) divergiu do da planilha estadual (902) sem mecanismo de erro identificado, e adotou-se o valor estadual pela regra geral; com o valor federal, a média canina dos anos de referência variaria +53,7%. Confira o registro com os órgãos gestores antes de uso decisório."
+   }
+  ],
+  "3136603": [
+   {
+    "especie": "cães",
+    "origem": "divergência entre as fontes",
+    "texto": "Em 2022, o número de cães vacinados da fonte federal (8.915) divergiu do da planilha estadual (1.167) sem mecanismo de erro identificado, e adotou-se o valor estadual pela regra geral; com o valor federal, a média canina dos anos de referência variaria +70,4%. Confira o registro com os órgãos gestores antes de uso decisório."
+   }
+  ],
+  "3139102": [
+   {
+    "especie": "cães",
+    "origem": "divergência entre as fontes",
+    "texto": "Em 2022, o número de cães vacinados da fonte federal (4.448) divergiu do da planilha estadual (1.907) sem mecanismo de erro identificado, e adotou-se o valor estadual pela regra geral; com o valor federal, a média canina dos anos de referência variaria +24,0%. Confira o registro com os órgãos gestores antes de uso decisório."
+   }
+  ],
+  "3144201": [
+   {
+    "especie": "cães",
+    "origem": "divergência entre as fontes",
+    "texto": "Em 2022, o número de cães vacinados da fonte federal (5.651) divergiu do da planilha estadual (406) sem mecanismo de erro identificado, e adotou-se o valor estadual pela regra geral; com o valor federal, a média canina dos anos de referência variaria +163,3%. Confira o registro com os órgãos gestores antes de uso decisório."
+   }
+  ],
+  "3144805": [
+   {
+    "especie": "cães",
+    "origem": "divergência entre as fontes",
+    "texto": "Em 2022, o número de cães vacinados da fonte federal (847) divergiu do da planilha estadual (11.200) sem mecanismo de erro identificado, e adotou-se o valor estadual pela regra geral; com o valor federal, a média canina dos anos de referência variaria −15,1%. Confira o registro com os órgãos gestores antes de uso decisório."
+   }
+  ],
+  "3145307": [
+   {
+    "especie": "cães",
+    "origem": "divergência entre as fontes",
+    "texto": "Em 2022, o número de cães vacinados da fonte federal (2.778) divergiu do da planilha estadual (8.973) sem mecanismo de erro identificado, e adotou-se o valor estadual pela regra geral; com o valor federal, a média canina dos anos de referência variaria −11,6%. Confira o registro com os órgãos gestores antes de uso decisório."
+   }
+  ],
+  "3146107": [
+   {
+    "especie": "cães",
+    "origem": "divergência entre as fontes",
+    "texto": "Em 2022, o número de cães vacinados da fonte federal (1.454) divergiu do da planilha estadual (7.388) sem mecanismo de erro identificado, e adotou-se o valor estadual pela regra geral; com o valor federal, a média canina dos anos de referência variaria −11,2%. Confira o registro com os órgãos gestores antes de uso decisório."
+   }
+  ],
+  "3146255": [
+   {
+    "especie": "cães",
+    "origem": "divergência entre as fontes",
+    "texto": "Em 2022, o número de cães vacinados da fonte federal (4.310) divergiu do da planilha estadual (1.703) sem mecanismo de erro identificado, e adotou-se o valor estadual pela regra geral; com o valor federal, a média canina dos anos de referência variaria +25,7%. Confira o registro com os órgãos gestores antes de uso decisório."
+   }
+  ],
+  "3148004": [
+   {
+    "especie": "gatos",
+    "origem": "fonte municipal",
+    "texto": "A planilha estadual de 2021 registra 10.200 gatos vacinados, número idêntico ao de animais da zona rural no censo municipal daquele ano, divulgado pela Prefeitura (Rocha, 2022) e cerca de duas vezes e meia o dos anos seguintes, coincidência que sugere erro de transcrição; sem esse registro, a estimativa felina cairia de cerca de 7,2 mil para 5,6 mil gatos. Confirme o registro com os órgãos gestores antes de uso decisório.",
+    "referencia": "ROCHA, F. Patos de Minas tem mais de 44 mil cães e gatos domiciliados, informa Censo da Prefeitura. <strong>Patos Hoje</strong>, Patos de Minas, 22 jun. 2022. Disponível em: https://patoshoje.com.br/noticias/patos-de-minas-tem-mais-de-44-mil-caes-e-gatos-domiciliados-informa-censo-da-prefeitura-74133.html. Acesso em: 23 nov. 2026."
+   }
+  ],
+  "3148400": [
+   {
+    "especie": "cães",
+    "origem": "divergência entre as fontes",
+    "texto": "Em 2022, o número de cães vacinados da fonte federal (1.517) divergiu do da planilha estadual (2.163) sem mecanismo de erro identificado, e adotou-se o valor estadual pela regra geral; com o valor federal, a média canina dos anos de referência variaria −5,9%. Confira o registro com os órgãos gestores antes de uso decisório."
+   }
+  ],
+  "3152303": [
+   {
+    "especie": "cães",
+    "origem": "divergência entre as fontes",
+    "texto": "Em 2022, o número de cães vacinados da fonte federal (5.059) divergiu do da planilha estadual (3.166) sem mecanismo de erro identificado, e adotou-se o valor estadual pela regra geral; com o valor federal, a média canina dos anos de referência variaria +10,8%. Confira o registro com os órgãos gestores antes de uso decisório."
+   }
+  ],
+  "3157609": [
+   {
+    "especie": "cães",
+    "origem": "divergência entre as fontes",
+    "texto": "Em 2022, o número de cães vacinados da fonte federal (1.310) divergiu do da planilha estadual (1.064) sem mecanismo de erro identificado, e adotou-se o valor estadual pela regra geral; com o valor federal, a média canina dos anos de referência variaria +4,1%. Confira o registro com os órgãos gestores antes de uso decisório."
+   }
+  ],
+  "3163201": [
+   {
+    "especie": "cães",
+    "origem": "divergência entre as fontes",
+    "texto": "Em 2022, o número de cães vacinados da fonte federal (662) divergiu do da planilha estadual (939) sem mecanismo de erro identificado, e adotou-se o valor estadual pela regra geral; com o valor federal, a média canina dos anos de referência variaria −5,2%. Confira o registro com os órgãos gestores antes de uso decisório."
+   }
+  ],
+  "3166808": [
+   {
+    "especie": "cães",
+    "origem": "divergência entre as fontes",
+    "texto": "Em 2022, o número de cães vacinados da fonte federal (1.590) divergiu do da planilha estadual (2.332) sem mecanismo de erro identificado, e adotou-se o valor estadual pela regra geral; com o valor federal, a média canina dos anos de referência variaria −5,3%. Confira o registro com os órgãos gestores antes de uso decisório."
+   }
+  ],
+  "3167202": [
+   {
+    "especie": "cães",
+    "origem": "divergência entre as fontes",
+    "texto": "Em 2022, o número de cães vacinados da fonte federal (2.928) divergiu do da planilha estadual (32.818) sem mecanismo de erro identificado, e adotou-se o valor estadual pela regra geral; com o valor federal, a média canina dos anos de referência variaria −15,7%. Confira o registro com os órgãos gestores antes de uso decisório."
+   }
+  ],
+  "3167806": [
+   {
+    "especie": "cães",
+    "origem": "divergência entre as fontes",
+    "texto": "Em 2022, o número de cães vacinados da fonte federal (1.153) divergiu do da planilha estadual (2.455) sem mecanismo de erro identificado, e adotou-se o valor estadual pela regra geral; com o valor federal, a média canina dos anos de referência variaria −9,6%. Confira o registro com os órgãos gestores antes de uso decisório."
+   }
+  ]
+ },
+ "imputacao": {
+  "regra": "gatos = cães × razao_vacinados_gato_cao × (cobertura canina ÷ cobertura felina adotadas)",
+  "razao_vacinados_gato_cao": 0.17559805944348408,
+  "razao_apoio_padrao": 0.22308520181898794,
+  "cobertura_caes": 0.855,
+  "cobertura_gatos": 0.673,
+  "municipios": []
+ },
+ "textos": {
+  "citacao_caes": "Brasil, 2026",
+  "citacao_gatos": "Minas Gerais, 2025",
+  "citacao_cobertura": "Rhode; Wagner, 2025",
+  "citacao_porte": "Brasil, 2017",
+  "ressalva_cobertura": "A estimativa usa a vacinação domiciliar da Pesquisa Nacional de Saúde como cobertura de campanha",
+  "ressalva_correcao": "Base corrigida: em 2022, registros da fonte federal deslocados foram substituídos pelos valores das planilhas estaduais.",
+  "correcao_minuta": "na qual os registros da fonte federal de 2022 deslocados foram substituídos pelos valores das planilhas estaduais",
+  "cobertura_origem": "Pesquisa Nacional de Saúde de 2019",
+  "cobertura_descricao": "proporção de domicílios com todos os cães vacinados na região Sudeste",
+  "fontes_premissas": {
+   "cobC": "PNS 2019, Sudeste (Rhode; Wagner, 2025)",
+   "cobG": "PNS 2019, Sudeste (Rhode; Wagner, 2025)",
+   "taxa": "Cenário gerencial de esforço",
+   "cap": "Guia de manejo ético do MPMG (Minas Gerais, 2019)",
+   "uteis": "12 meses de 22 dias úteis"
+  },
+  "rodape_fontes": [
+   "Cães vacinados: Ministério da Saúde, Fala.BR, NUP 25072.025854/2026-23.",
+   "Gatos vacinados e população: SES-MG, planilhas de campanha 2018–2025.",
+   "Cobertura de referência: Rhode e Wagner (2025).",
+   "Porte da unidade de vigilância: Brasil (2017)."
+  ],
+  "confrontos_citacoes": "Os confrontos mencionados referem-se aos levantamentos de Lagoa Santa de 2017/2018 e de 2022 (Lagoa Santa, [2018?], 2026) e aos censos animais de Belo Horizonte, o de 2018 e a média dos de 2018 e de 2021 a 2025 (Begalli, 2020; Belo Horizonte, {BH_CENSO}).",
+  "referencias_minuta": [
+   "BEGALLI, J. H. <strong>Manejo populacional de cães e gatos</strong>: análise do controle reprodutivo em Belo Horizonte – Minas Gerais. 2020. Tese (Doutorado em Ciência Animal) – Escola de Veterinária, Universidade Federal de Minas Gerais, Belo Horizonte, 2020.",
+   "BELO HORIZONTE. Secretaria Municipal de Saúde. <strong>Censo animal</strong>: Belo Horizonte, 2007 a 2025. Belo Horizonte: SMSA, {BH_CENSO}. Planilha eletrônica. Disponível em: https://prefeitura.pbh.gov.br/sites/default/files/estrutura-de-governo/saude/2026/11-3-26_smsa_censo-animal-2007-2025.xlsx. Acesso em: 23 nov. 2026.",
+   "BRASIL. Ministério da Saúde. <strong>Manual de normas técnicas para estruturas físicas de unidades de vigilância de zoonoses</strong>. Brasília, DF: Ministério da Saúde, 2017.",
+   "BRASIL. Ministério da Saúde. Secretaria de Vigilância em Saúde e Ambiente. Coordenação-Geral de Vigilância de Zoonoses e Doenças de Transmissão Hídrica e Alimentar. <strong>Formulário</strong>: resposta ao cidadão nº 0055203316. Pedido de acesso à informação, protocolo NUP 25072.025854/2026-23. Brasília, DF, 2026.",
+   "LAGOA SANTA. Prefeitura Municipal. <strong>Resposta ao pedido de acesso à informação nº 202601181000000083400025008</strong>: censo animal de 2022. Lagoa Santa: Portal da Transparência, 11 maio 2026.",
+   "LAGOA SANTA. Secretaria Municipal de Saúde. <strong>Censo animal</strong>: Lagoa Santa 2017/2018. Lagoa Santa: SMS, [2018?].",
+   "MINAS GERAIS. Ministério Público do Estado de Minas Gerais. <strong>Guia prático</strong>: políticas de manejo ético populacional de cães e gatos em Minas Gerais. 1. ed. Belo Horizonte: Procuradoria-Geral de Justiça, 2019.",
+   "MINAS GERAIS. Secretaria de Estado de Saúde. <strong>Resultado da campanha de vacinação antirrábica animal por município</strong>: 2018 a 2025. Belo Horizonte: SES-MG, 2025. Planilhas eletrônicas obtidas pelo Serviço de Informação ao Cidadão.",
+   "RHODE, L. E.; WAGNER, K. J. P. Vacinação antirrábica de cães e gatos domésticos: análise da cobertura vacinal e das características dos chefes de domicílios brasileiros que vacinam seus animais. <strong>Hygeia</strong>, Uberlândia, v. 21, e2101, 2025. DOI: 10.14393/Hygeia2172417."
+  ],
+  "citacao_capacidade": "Minas Gerais, 2019",
+  "alertas_registro": [
+   {
+    "cod7": "3148004",
+    "municipio": "PATOS DE MINAS",
+    "especie": "gatos",
+    "texto": "A planilha estadual de 2021 registra 10.200 gatos vacinados, número idêntico ao de animais da zona rural no censo municipal daquele ano, divulgado pela Prefeitura (Rocha, 2022) e cerca de duas vezes e meia o dos anos seguintes, coincidência que sugere erro de transcrição; sem esse registro, a estimativa felina cairia de cerca de 7,2 mil para 5,6 mil gatos. Confirme o registro com os órgãos gestores antes de uso decisório.",
+    "referencia": "ROCHA, F. Patos de Minas tem mais de 44 mil cães e gatos domiciliados, informa Censo da Prefeitura. <strong>Patos Hoje</strong>, Patos de Minas, 22 jun. 2022. Disponível em: https://patoshoje.com.br/noticias/patos-de-minas-tem-mais-de-44-mil-caes-e-gatos-domiciliados-informa-censo-da-prefeitura-74133.html. Acesso em: 23 nov. 2026."
+   },
+   {
+    "cod7": "3106200",
+    "municipio": "BELO HORIZONTE",
+    "especie": "cães e gatos",
+    "texto": "As séries de vacinados da Secretaria de Estado de Saúde e da Prefeitura divergem em 2021, 2022, 2024 e 2025; em 2022, a planilha estadual registra 160.397 cães e 31.205 gatos, e a série municipal, 192.337 e 42.305 (Belo Horizonte, {BH_CAMP}; Minas Gerais, 2025). Com a série municipal, a estimativa da capital aumentaria menos de 3%. Confira com a fonte local antes de uso decisório.",
+    "referencia": "BELO HORIZONTE. Secretaria Municipal de Saúde. <strong>Campanhas de vacinação raiva animal</strong>: Belo Horizonte, 1994 a 2024. Belo Horizonte: SMSA, {BH_CAMP}. Planilha eletrônica, com dados até 2025. Disponível em: https://prefeitura.pbh.gov.br/sites/default/files/estrutura-de-governo/saude/2026/23-07-26-smsa-raiva-bh-1994-2025.xlsx. Acesso em: 23 nov. 2026."
+   }
+  ],
+  "_anos_bh": "Os marcadores {BH_CENSO} e {BH_CAMP} distinguem as duas planilhas da Prefeitura de Belo Horizonte de 2026: na minuta que cita ambas, viram 2026a (Censo animal, publicada em março) e 2026b (Campanhas de vacinação, publicada em julho), pela ordem cronológica de publicação, a mesma da lista de referências da dissertação; nas demais minutas, 2026."
+ }
+}

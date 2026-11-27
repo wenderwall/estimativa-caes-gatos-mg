@@ -1,0 +1,316 @@
+{
+ "execucao": {
+  "inicio_utc": "2026-11-27T14:19:24+00:00",
+  "fim_utc": "2026-11-27T14:20:47+00:00",
+  "navegador": "chromium 153.0.8010.12",
+  "executavel": "Chromium do Playwright",
+  "playwright": "1.63.0",
+  "python": "3.14.10",
+  "sistema": "Windows-10-10.0.19045-SP0",
+  "comando": "python testes/teste_completo.py",
+  "ferramenta_versao": "2.2.1",
+  "base": "Base de consulta v8 – 26 nov. 2026",
+  "sha256_index_html": "94356312f244a923705b64e9f555415379fc24c135b2a4b30b9915381c28c156"
+ },
+ "resumo": {
+  "aprovados": 59,
+  "total": 59
+ },
+ "testes": [
+  {
+   "teste": "Carga da base embutida (853 municípios)",
+   "aprovado": true,
+   "detalhe": "Base carregada: 853 municípios, embutida neste arquivo."
+  },
+  {
+   "teste": "Testes de aceitação sem falha",
+   "aprovado": true,
+   "detalhe": "Lagoa Santa, cães: ok; Lagoa Santa, gatos: simulacao; Belo Horizonte, cães: ok; Belo Horizonte, porte: ok; Abadia dos Dourados, cães: ok; Abadia dos Dourados, porte: ok; Razão de apoio (recurso de reserva para município sem registro felino): ok; Municípios sem população: porte não classificado: ok"
+  },
+  {
+   "teste": "Porte recalculado coincide nos municípios com população",
+   "aprovado": true,
+   "detalhe": "Porte recalculado pela população: coincide com a base em 853 de 853 municípios com população."
+  },
+  {
+   "teste": "Ressalvas derivadas dos metadados (confrontos e anos de referência)",
+   "aprovado": true,
+   "detalhe": "Estimativa de animais com tutor; animais sem tutor não estão incluídos.\nA estimativa usa a vacinação domiciliar da Pesquisa Nacional de Saúde como cobertura de campanha; nos confrontos disponíveis, as estimativas ficaram"
+  },
+  {
+   "teste": "Nota das coberturas derivada dos metadados",
+   "aprovado": true,
+   "detalhe": "Nos confrontos com Lagoa Santa e Belo Horizonte, a razão entre a média de vacinados e os animais levantados foi de 56% a 82% para cães e de 32% a 41% para gatos, indicador exploratório, e não cobertura medida; reduzir a cobertura aumenta a estimativa."
+  },
+  {
+   "teste": "Rodapé com versão da base, versão da ferramenta e licenças propostas",
+   "aprovado": true,
+   "detalhe": "Fontes | Cães vacinados: Ministério da Saúde, Fala.BR, NUP 25072.025854/2026-23. | Gatos vacinados e população: SES-MG, planilhas de campanha 2018–2025. | Cobertura de referência: Rhode e Wagner (2025). | Porte da unidade de vigilância: Bra"
+  },
+  {
+   "teste": "Nomes iguais aos das planilhas estaduais, salvo as 5 diferenças de grafia conhecidas",
+   "aprovado": true,
+   "detalhe": "848 de 853 iguais; divergências: [('310890', 'Brazópolis', 'Brasópolis'), ('312470', 'Estrela do Indaiá', 'Estrela do Indaíá'), ('313370', 'Itatiaiuçu', 'Itatiauçu'), ('314545', \"Olhos-d'Água\", \"Olhos d'Água\"), ('316250', 'São João del Rei', 'São João Del Rei')]"
+  },
+  {
+   "teste": "Busca sem acentos e seleção por Enter",
+   "aprovado": true,
+   "detalhe": "primeira opção: 'Três Pontas\\n3169406'"
+  },
+  {
+   "teste": "Três Pontas: população (55.255) e porte (Canil 2) da planilha estadual",
+   "aprovado": true,
+   "detalhe": "55.255 habitantes"
+  },
+  {
+   "teste": "Três Pontas: gatos pelo registro municipal, sem razão de apoio",
+   "aprovado": true,
+   "detalhe": "registro municipal de gatos vacinados"
+  },
+  {
+   "teste": "Busca pelo código do IBGE",
+   "aprovado": true,
+   "detalhe": ""
+  },
+  {
+   "teste": "Unidades fixas de castração equivalentes: premissas, rótulo e nota",
+   "aprovado": true,
+   "detalhe": "Carga cirúrgica nominal: o cenário anual de esforço dividido pela capacidade de uma unidade fixa de castração, de 24 cirurgias por dia em 264 dias de funcionamento por ano (6.336 cirurgias anuais), mo"
+  },
+  {
+   "teste": "Aviso do período de referência na tela",
+   "aprovado": true,
+   "detalhe": "Período de referência das estimativas: campanhas antirrábicas de 2018 e de 2021 a 2025. Os valores representam a média desse período e não constituem projeção para o ano corrente."
+  },
+  {
+   "teste": "Valores exibidos iguais aos do motor; medianas de cães e gatos a até 1,5% da base, e das unidades fixas, gravadas com três casas, a até 1,5% mais 0,0005 unidade, nos 853 municípios",
+   "aprovado": true,
+   "detalhe": "falhas: []"
+  },
+  {
+   "teste": "Alertas de registro exibidos nos 21 municípios com alerta, e só neles",
+   "aprovado": true,
+   "detalhe": "falhas: []"
+  },
+  {
+   "teste": "Sinal de extremo inferior instável onde o intervalo excede a mediana (7 municípios para cães e 35 para gatos), e só neles",
+   "aprovado": true,
+   "detalhe": "falhas: []"
+  },
+  {
+   "teste": "Cobertura canina altera a estimativa na proporção esperada",
+   "aprovado": true,
+   "detalhe": "razão 1.2762 (esperada 1.2761)"
+  },
+  {
+   "teste": "Aviso de premissas alteradas",
+   "aprovado": true,
+   "detalhe": ""
+  },
+  {
+   "teste": "Minuta registra a premissa alterada",
+   "aprovado": true,
+   "detalhe": ""
+  },
+  {
+   "teste": "Cobertura felina abaixo de 0,40 tem efeito",
+   "aprovado": true,
+   "detalhe": "razão 1.819 (esperada 1.819)"
+  },
+  {
+   "teste": "Restaurar premissas padrão",
+   "aprovado": true,
+   "detalhe": ""
+  },
+  {
+   "teste": "Capacidade diária e dias de funcionamento alteram as unidades fixas na razão inversa, registrada na minuta",
+   "aprovado": true,
+   "detalhe": "0.2036 → 0.4072 → 0.4887"
+  },
+  {
+   "teste": "Nenhum município depende da razão de apoio, e a cobertura canina não altera os gatos com registro próprio",
+   "aprovado": true,
+   "detalhe": "Coronel Murta: 393; Estrela do Indaiá: 311; Três Pontas: 2094; Poços de Caldas: 6903"
+  },
+  {
+   "teste": "Cruzamento com a análise em Stata (sessão 11, cenários 1, 3 e 5): medianas felinas de Coronel Murta, Estrela do Indaiá, Três Pontas e Poços de Caldas, e cirurgias de Três Pontas, a até 1,5%",
+   "aprovado": true,
+   "detalhe": "maior afastamento: Estrela do Indaiá s5 +0.33%"
+  },
+  {
+   "teste": "Razão de apoio (reserva, registro fictício): 0,223 gato por cão; a cobertura felina de 0,37 multiplica os gatos por 0,673/0,37, e a canina de 0,67 praticamente não os altera",
+   "aprovado": true,
+   "detalhe": "2661 → 4840 (felina 0,37) e 2661 (canina 0,67); razão 0.223085"
+  },
+  {
+   "teste": "Razão de apoio (reserva, registro fictício) com cobertura felina de 0,37: tela e minuta exibem a razão aplicada (0,406 gato por cão)",
+   "aprovado": true,
+   "detalhe": "ores das planilhas estaduais.\nSem registro felino municipal; gatos estimados pela razão de apoio aplicada aos cães (0,406 gato por cão nas coberturas adotadas)."
+  },
+  {
+   "teste": "Registro fictício descartado: Três Pontas volta ao registro municipal de gatos",
+   "aprovado": true,
+   "detalhe": ""
+  },
+  {
+   "teste": "Vocabulário vedado ausente (salvo as negações previstas)",
+   "aprovado": true,
+   "detalhe": "[]"
+  },
+  {
+   "teste": "Selo felino condicionado à cobertura adotada, sem qualificação de estimativa conservadora",
+   "aprovado": true,
+   "detalhe": ""
+  },
+  {
+   "teste": "Nomenclatura \"intervalo de 95% (simulação)\"",
+   "aprovado": true,
+   "detalhe": ""
+  },
+  {
+   "teste": "Versão revisada: rótulo e aviso sobre revisão e assinatura",
+   "aprovado": true,
+   "detalhe": ""
+  },
+  {
+   "teste": "Minuta reflete os campos digitados",
+   "aprovado": true,
+   "detalhe": ""
+  },
+  {
+   "teste": "Fundamentação vazia volta ao marcador",
+   "aprovado": true,
+   "detalhe": ""
+  },
+  {
+   "teste": "Minuta com as dez seções",
+   "aprovado": true,
+   "detalhe": "[]"
+  },
+  {
+   "teste": "Minuta traz as 9 referências, cada uma por inteiro",
+   "aprovado": true,
+   "detalhe": "ausentes: []"
+  },
+  {
+   "teste": "Minuta registra a versão da ferramenta, sem afirmar licença",
+   "aprovado": true,
+   "detalhe": ""
+  },
+  {
+   "teste": "Minuta descreve as unidades fixas equivalentes como carga nominal, com capacidade e calendário",
+   "aprovado": true,
+   "detalhe": ""
+  },
+  {
+   "teste": "Minuta registra o período de referência e a ausência de projeção",
+   "aprovado": true,
+   "detalhe": ""
+  },
+  {
+   "teste": "Minuta marca o extremo inferior instável e explica o sinal (gatos de Lagoa Santa)",
+   "aprovado": true,
+   "detalhe": ""
+  },
+  {
+   "teste": "Planilha municipal de Belo Horizonte citada sem letra de ano quando é a única de 2026",
+   "aprovado": true,
+   "detalhe": ""
+  },
+  {
+   "teste": "Campos livres não executam código (escape de HTML)",
+   "aprovado": true,
+   "detalhe": ""
+  },
+  {
+   "teste": "Brasão carregado só na memória (imagem em data URL)",
+   "aprovado": true,
+   "detalhe": ""
+  },
+  {
+   "teste": "Impressão: marca MINUTA em todas as páginas",
+   "aprovado": true,
+   "detalhe": "4 páginas"
+  },
+  {
+   "teste": "Impressão: numeração \"Página X de Y\" em todas as páginas",
+   "aprovado": true,
+   "detalhe": ""
+  },
+  {
+   "teste": "Impressão: versão revisada sem a marca",
+   "aprovado": true,
+   "detalhe": ""
+  },
+  {
+   "teste": "Impressão: só a minuta (sem controles da tela)",
+   "aprovado": true,
+   "detalhe": ""
+  },
+  {
+   "teste": "Impressão: fecho e assinatura na mesma página",
+   "aprovado": true,
+   "detalhe": "página da assinatura: [3]"
+  },
+  {
+   "teste": "Belo Horizonte: alerta nas ressalvas da minuta, referência acrescentada e letras de ano na ordem da lista",
+   "aprovado": true,
+   "detalhe": "posições: 6236, 6540"
+  },
+  {
+   "teste": "Patos de Minas: alerta felino nas ressalvas da minuta e fonte municipal na lista de referências, em ordem alfabética",
+   "aprovado": true,
+   "detalhe": "posições: 7869, 8133"
+  },
+  {
+   "teste": "Divergência entre as fontes sem mecanismo identificado: alerta com a variação da média (Carlos Chagas, 2018)",
+   "aprovado": true,
+   "detalhe": ""
+  },
+  {
+   "teste": "Celular (390 px): sem rolagem horizontal da página",
+   "aprovado": true,
+   "detalhe": "[390, 390]"
+  },
+  {
+   "teste": "Modelo sem base: convite para carregar",
+   "aprovado": true,
+   "detalhe": ""
+  },
+  {
+   "teste": "Carga por arquivo escolhido",
+   "aprovado": true,
+   "detalhe": ""
+  },
+  {
+   "teste": "Base inválida: mensagem de erro e base anterior preservada",
+   "aprovado": true,
+   "detalhe": ""
+  },
+  {
+   "teste": "Servidor HTTP: modelo lê metadados.json e base_consulta.csv",
+   "aprovado": true,
+   "detalhe": "Base carregada: 853 municípios, lida de base_consulta.csv."
+  },
+  {
+   "teste": "Servidor HTTP: arquivo pronto usa a base embutida e não consulta os arquivos da pasta",
+   "aprovado": true,
+   "detalhe": "consultas externas: []"
+  },
+  {
+   "teste": "Atualização: textos acompanham os metadados (versões, anos, aviso do período e frase dos confrontos)",
+   "aprovado": true,
+   "detalhe": ""
+  },
+  {
+   "teste": "Sem erros de console e sem requisições externas",
+   "aprovado": true,
+   "detalhe": "[]"
+  },
+  {
+   "teste": "Conferência dos 853 municípios sem falha",
+   "aprovado": true,
+   "detalhe": "[{\"g\": \"Cães, mediana\", \"n\": 853, \"ok\": 853, \"sim\": 0, \"falha\": 0}, {\"g\": \"Cães, percentil 2,5\", \"n\": 853, \"ok\": 847, \"sim\": 6, \"falha\": 0}, {\"g\": \"Cães, percentil 97,5\", \"n\": 853, \"ok\": 852, \"sim\": 1, \"falha\": 0}, {\"g\": \"Gatos, mediana\", \"n\": 853, \"ok\": 853, \"sim\": 0, \"falha\": 0}, {\"g\": \"Gatos, percentil 2,5\", \"n\": 853, \"ok\": 812, \"sim\": 41, \"falha\": 0}, {\"g\": \"Gatos, percentil 97,5\", \"n\": 853, \"ok\": 853, \"sim\": 0, \"falha\": 0}, {\"g\": \"Cenário de 15%, mediana\", \"n\": 853, \"ok\": 853, \"sim\": 0, \"falha\": 0}, {\"g\": \"Unidades fixas equivalentes, mediana\", \"n\": 853, \"ok\": 853, \"sim\": 0, \"falha\": 0}]"
+  }
+ ]
+}

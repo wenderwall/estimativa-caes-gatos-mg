@@ -1,0 +1,9 @@
+# Versões com que a cadeia foi executada e reproduzida byte a byte (Python 3.13).
+# Outras versões tendem a dar resultados equivalentes, mas a identidade byte a byte só é garantida nesta pilha.
+numpy==2.5.3
+scipy==1.18.1
+pandas==3.0.5
+xlrd==2.0.2
+openpyxl==3.1.5
+# Só para a figura de confronto das saídas auxiliares (python atualizar.py --dissertacao); fonte Liberation Serif para identidade byte a byte.
+matplotlib==3.11.2
